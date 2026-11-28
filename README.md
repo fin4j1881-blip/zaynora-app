@@ -1,85 +1,93 @@
-# Project Zaynora
+# Zaynora
 
-Monorepo layout separated into backend (`apps/api`) and frontend (`apps/web`).
+**Birlikte dinle, konuş ve topluluğunu kur.**
 
-## Structure
+Zaynora; arkadaşlarınla aynı parçayı aynı saniyede dinleyebildiğin, dinleme odaları açıp sırayı birlikte oylayabildiğin, topluluklar kurup sohbet edebildiğin ve profilini animasyonlu efektlerle süsleyebildiğin açık kaynak bir sosyal müzik platformudur.
 
-```text
-project-zaynora/
-├── apps/
-│   ├── api/
-│   │   ├── main.go                 # API entry point
-│   │   ├── internal/
-│   │   │   ├── server/             # HTTP routes, feature handlers, SSE, bot gateway and TURN
-│   │   │   ├── database/           # MySQL connection pool, schema migrations and seed data
-│   │   │   ├── model/              # Shared types, grouped by feature
-│   │   │   ├── media/              # YouTube and Klipy clients
-│   │   │   ├── uploads/            # File validation, serving and image resizing
-│   │   │   ├── credentials/        # Password hashing and verification
-│   │   │   ├── httpx/              # HTTP compression middleware
-│   │   │   └── textutil/           # Shared text helpers
-│   │   └── uploads/                # Uploaded files served under /uploads/
-│   └── web/        # Static web client (HTML, CSS, JS, images, SDK)
-├── .gitignore
-└── README.md
-```
+## Öne çıkanlar
 
-Register HTTP routes in `apps/api/internal/server/routes.go` and place handlers in the corresponding feature file. Schema upgrades run in order through `Migrate` in `apps/api/internal/database/schema.go`.
+### 🎧 Birlikte dinleme
+- **Canlı dinleme:** Bir arkadaşının çaldığı parçaya tek tıkla bağlan, aynı saniyeden birlikte dinle.
+- **Parti linki:** `/parti/<kullanıcı>` linkini paylaş; açan herkes doğrudan senin çaldığın yere katılır. Hesabı olmayanlar kayıt olur olmaz partiye girer.
+- **Dinleme odaları:** Oda aç, YouTube veya MP4/WebM yayınla, odadakilerle sohbet et ve canlı tepki gönder.
+- **Sıra oylaması:** Odadaki herkes sıradaki parçalara oy verir; en çok oy alan parça sıradaki olur.
 
-## Running with Docker Compose
+### 💬 Topluluk
+- Sunucular, kanallar, roller ve izinler, emoji ve çıkartmalar, yanıt/düzenleme, tepkiler
+- Arkadaşlık, özel mesajlar ve sesli aramalar (yerleşik STUN/TURN)
+- Bot API'si, Node.js SDK'sı ve OAuth2
+
+### ✨ Profil ve kozmetik
+- **Müzik vitrini:** Profilinde son 30 günün en çok dinlediğin 5 parçası ve haftalık istatistiklerin (dinleme, farklı parça, aktif gün, haftanın sanatçısı). Aktivite paylaşımını kapatırsan gizli kalır.
+- **Profil efektleri:** 3 WebGL paketi (Karanlık Samuray, Gölge Ejderi, Kutsal Melek) ve 16 Zaynora Katalog paketi. Her paket bir avatar süsü, bir kart efekti ve bir isim plakası içerir.
+- **Günlük efekt sandığı:** Günde bir kez sandığı aç; rastgele bir efekti 24 saat ücretsiz kullan. Süre dolunca önceki seçimin geri gelir.
+- **Zaynora Premium:** Ücretsiz kozmetik hakları, sunucu takviyeleri ve özel profil seçenekleri.
+
+## Hızlı başlangıç (Docker Compose)
 
 ```bash
-cp .env.example .env   # fill in the three required passwords
+cp .env.example .env   # zorunlu üç parolayı doldur
 docker compose up -d --build
 ```
 
-Open <http://localhost:8090>. MariaDB data and uploads are kept in named volumes; `docker compose down -v` deletes them.
+<http://localhost:8090> adresini aç. MariaDB verileri ve yüklenen dosyalar adlandırılmış volume'larda tutulur; `docker compose down -v` hepsini siler.
 
-On a Linux server, run the API on the host network so that TURN relay ports are reachable (set `ZAYNORA_PUBLIC_IP`, open UDP in the firewall):
+Linux sunucuda TURN portlarına dışarıdan erişilebilmesi için API'yi host ağında çalıştır (`ZAYNORA_PUBLIC_IP` değerini ayarla, güvenlik duvarında UDP'yi aç):
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.host.yml up -d --build
 ```
 
-`yt-dlp` is installed at image build time; update it with `docker compose build --no-cache app`.
+`yt-dlp` imaj derlenirken kurulur; güncellemek için `docker compose build --no-cache app`.
 
-> A fresh database is seeded with demo accounts (`deniz`, `melis`, `kaan`, `selin`, `emir`) that all use the password `123456`. Change or remove them before exposing the server.
-
-## Running the API & Web Server
+## Geliştirme
 
 ```bash
 cd apps/api
 go run .
 ```
 
-### Optional Environment Variables
+| Değişken | Açıklama |
+|---|---|
+| `ZAYNORA_DSN` | MySQL/MariaDB bağlantı dizesi |
+| `ZAYNORA_WEB_DIR` | `apps/web` yolu (varsayılan: otomatik bulunur) |
+| `ZAYNORA_UPLOADS_DIR` | Yükleme klasörü (varsayılan: `apps/api/uploads`) |
+| `ZAYNORA_PUBLIC_IP` | Yerleşik STUN/TURN sunucusunun dış IP adresi |
 
-- `ZAYNORA_WEB_DIR` — Override path to `apps/web` (auto-detected by default).
-- `ZAYNORA_UPLOADS_DIR` — Override path to `uploads/` (defaults to `./uploads` inside `apps/api`).
-- `ZAYNORA_DSN` — MySQL/MariaDB connection string.
-- `ZAYNORA_PUBLIC_IP` — Public IP for the built-in STUN/TURN server.
+### Proje yapısı
 
-## Profile effects
+```text
+zaynora-app/
+├── apps/
+│   ├── api/                        # Go API
+│   │   ├── main.go
+│   │   └── internal/
+│   │       ├── server/             # HTTP rotaları, özellik handler'ları, SSE, bot gateway, TURN
+│   │       ├── database/           # Bağlantı havuzu, şema migration'ları, demo verisi
+│   │       ├── model/              # Ortak tipler
+│   │       ├── media/              # YouTube ve Klipy istemcileri
+│   │       ├── uploads/            # Dosya doğrulama ve görsel boyutlandırma
+│   │       ├── credentials/        # Parola hash'leme
+│   │       ├── httpx/              # Sıkıştırma middleware'i
+│   │       └── textutil/           # Metin yardımcıları
+│   └── web/                        # Statik web istemcisi (HTML, CSS, JS, görseller, SDK)
+└── docker-compose.yml
+```
 
-The store ships 3 WebGL sprite-sheet packs (Karanlık Samuray, Gölge Ejderi, Kutsal Melek) and 16 Zaynora Katalog packs. Each pack includes an avatar decoration, a profile card effect and a nameplate. Assets live in `apps/web/img/effects` and `apps/web/img/zaynora-katalog`. Catalog metadata is in `apps/web/js/cosmetic-catalog.js` and the renderer is `apps/web/js/webgl-profil-efekti.js`. Store entries are in `apps/api/internal/model/store.go` and are seeded into the database on startup.
+- Yeni HTTP rotalarını `apps/api/internal/server/routes.go` dosyasına ekle, handler'ı ilgili özellik dosyasına koy.
+- Şema güncellemeleri `apps/api/internal/database/schema.go` içindeki `Migrate` ile sırayla, açılışta otomatik çalışır.
+- Efekt kataloğu `apps/web/js/cosmetic-catalog.js`, efekt motoru `apps/web/js/webgl-profil-efekti.js`, mağaza kayıtları `apps/api/internal/model/store.go` içindedir.
 
-## Social features
+## Kendi sunucunda yayınlarken
 
-- **Queue voting:** anyone in a listening room can upvote queued tracks. The queue is ranked by votes, and "Sıradakini Başlat" plays the top-voted track.
-- **Music showcase:** profiles show the 5 most-played tracks of the last 30 days plus weekly stats (plays, unique tracks, active days, top artist). Hidden when the user turns off activity sharing. History older than 90 days is pruned.
-- **Daily effect chest:** once a day, a user can open a chest that equips a random unowned cosmetic for 24 hours. When it expires, their previous choice comes back.
-- **Listening party links:** `/parti/<username>` connects the visitor to that user's live playback. Visitors who are not signed in are asked to sign up first and join automatically afterwards.
+- `.env.example` dosyasını `.env` olarak kopyala ve güçlü parolalar belirle. `.env` dosyasını asla commit'leme.
+- Boş bir veritabanında demo hesaplar (`deniz`, `melis`, `kaan`, `selin`, `emir`) `123456` parolasıyla oluşturulur. Sunucuyu herkese açmadan önce bunları sil ya da parolalarını değiştir.
+- `zaynora.example.com` yer tutucu bir alan adıdır. Kendi alan adınla değiştir (TURN realm, SDK adresi, yasal sayfa).
 
-## Notes for self-hosting
+## Sahiplik
 
-- Copy `.env.example` to `.env` and set strong passwords. Never commit `.env`.
-- On a fresh database, demo users are seeded with the password `123456`. Change or delete them before going public.
-- `zaynora.example.com` is a placeholder domain. Replace it with your own (TURN realm, SDK base URL, legal page).
+Zaynora, [fin4j1881-blip](https://github.com/fin4j1881-blip) tarafından geliştirilir ve yönetilir. İlk kod tabanı, sahibinin izniyle Project Sonora'dan devralınmıştır.
 
-## Credits
+## Lisans
 
-Originally built by [erentuncer338-stack](https://github.com/erentuncer338-stack) and contributors as Project Sonora, with profile effects by [fin4j1881-blip](https://github.com/fin4j1881-blip).
-
-## License
-
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 fin4j1881-blip
