@@ -216,3 +216,60 @@
     .zs-reveal-backdrop { transition: none; }
 }
 .zs-top-row img.is-broken { background: linear-gradient(135deg, var(--md-primary-container), var(--md-surface-container-highest)); }
+
+/* ---------- v45: Kredi bakiyesi ve ödeme yöntemi seçimi ---------- */
+.s45-credit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+}
+.s45-credit-bal { display: flex; align-items: center; gap: 10px; }
+.s45-credit-bal > .ms-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: var(--md-warning);
+    background: color-mix(in srgb, var(--md-warning) 16%, var(--md-surface-container-high));
+}
+.s45-credit-bal > div { display: flex; flex-direction: column; }
+.s45-credit-lbl { font-size: 11.5px; color: var(--md-on-surface-variant); }
+.s45-credit-bal strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+.s45-pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.s45-pay-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s var(--ease-standard), background 0.15s var(--ease-standard);
+}
+.s45-pay-opt > .ms-icon { font-size: 22px; color: var(--md-on-surface-variant); }
+.s45-pay-opt > span:last-child { display: flex; flex-direction: column; }
+.s45-pay-opt small { font-size: 12px; color: var(--md-on-surface-variant); font-variant-numeric: tabular-nums; }
+.s45-pay-opt:hover { border-color: var(--md-primary); }
+.s45-pay-opt:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+.s45-pay-opt.is-selected {
+    border-color: var(--md-primary);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+.s45-pay-opt.is-selected > .ms-icon,
+.s45-pay-opt.is-selected small { color: inherit; }
+.s45-neg { color: var(--md-dnd); }

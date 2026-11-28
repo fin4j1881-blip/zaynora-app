@@ -116,6 +116,12 @@ func handleAdminSubroute(w http.ResponseWriter, r *http.Request) {
 	case "store-items":
 		handleAdminStoreItems(w, r, parts)
 		return
+	case "payment-settings":
+		handleAdminPaymentSettings(w, r)
+		return
+	case "credits":
+		handleAdminGrantCredits(w, r)
+		return
 
 	case "guild-tag-icons":
 		handleAdminGuildTagIcons(w, r, parts)

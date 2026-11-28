@@ -11,6 +11,7 @@ type StoreItem struct {
 	SortOrder     int      `json:"sort_order"`
 	PreviewColors []string `json:"preview_colors,omitempty"`
 	DurationDays  int      `json:"duration_days,omitempty"`
+	PriceCredits  int      `json:"price_credits,omitempty"`
 }
 
 type BillingOrder struct {

@@ -232,7 +232,7 @@ window.ZaynoraAdmin = (() => {
         if (!state.token) { render(); return; }
         document.getElementById('admLogoutBtn')?.classList.remove('hidden');
         try {
-            const [ov, tr, users, comms, bots, apps, botVers, badges, storeItems, tagIcons] = await Promise.all([
+            const [ov, tr, users, comms, bots, apps, botVers, badges, storeItems, tagIcons, paySettings] = await Promise.all([
                 api('/api/admin/overview'),
                 api('/api/admin/traffic'),
                 api('/api/admin/users'),
@@ -242,8 +242,10 @@ window.ZaynoraAdmin = (() => {
                 api('/api/admin/bot-verifications'),
                 api('/api/admin/badges'),
                 api('/api/admin/store-items').catch(() => []),
-                api('/api/admin/guild-tag-icons').catch(() => [])
+                api('/api/admin/guild-tag-icons').catch(() => []),
+                api('/api/admin/payment-settings').catch(() => null)
             ]);
+            state.paymentSettings = paySettings;
             state.overview = ov;
             state.traffic = tr;
             state.users = users || [];
@@ -511,6 +513,38 @@ window.ZaynoraAdmin = (() => {
                             <button type="button" class="dev-btn dev-btn-tonal small" onclick="ZaynoraAdmin.openStoreItemEdit('${esc(it.id)}')">Fiyat / İsim Düzenle</button>
                         </div>`).join('')}
                 </div>`;
+        } else if (state.tab === 'payments') {
+            const ps = state.paymentSettings || { credits_enabled: true, shopier_enabled: false, credits_per_tl: 10 };
+            body = `
+                <div class="adm-list" style="gap:14px;">
+                    <div class="adm-row" style="flex-wrap:wrap;gap:12px;">
+                        <div class="adm-row-main">
+                            <strong>Ödeme Yöntemleri</strong>
+                            <div class="adm-row-sub">Mağazada kullanıcılara hangi ödeme yollarının sunulacağını seç. İkisi de açıksa kullanıcı ödeme ekranında seçer.</div>
+                        </div>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            <input type="checkbox" id="admPayCredits" ${ps.credits_enabled ? 'checked' : ''}> Zaynora Kredi
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            <input type="checkbox" id="admPayShopier" ${ps.shopier_enabled ? 'checked' : ''}> Shopier (TL)
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                            1 TL = <input type="number" id="admPayRate" class="adm-search" style="width:90px;flex:0 0 90px;min-width:0;" min="1" max="100000" value="${Number(ps.credits_per_tl || 10)}"> kredi
+                        </label>
+                        <button type="button" class="dev-btn dev-btn-primary small" onclick="ZaynoraAdmin.savePaymentSettings()">Kaydet</button>
+                    </div>
+                    <div class="adm-row" style="flex-wrap:wrap;gap:12px;">
+                        <div class="adm-row-main">
+                            <strong>Kredi Yükle / Düş</strong>
+                            <div class="adm-row-sub">Bir kullanıcının bakiyesine kredi ekle. Düşmek için eksi değer gir (bakiye 0'ın altına inmez).</div>
+                        </div>
+                        <input type="text" id="admCreditUser" class="adm-search" style="width:170px;" placeholder="kullanıcı adı" autocomplete="off">
+                        <input type="number" id="admCreditAmount" class="adm-search" style="width:130px;" placeholder="miktar" step="1">
+                        <input type="text" id="admCreditReason" class="adm-search" style="width:200px;" placeholder="açıklama (isteğe bağlı)" maxlength="120">
+                        <button type="button" class="dev-btn dev-btn-primary small" onclick="ZaynoraAdmin.grantCredits()">Uygula</button>
+                    </div>
+                    <div class="adm-row-sub" style="padding:0 4px;">Sunucu varsayılanları <span class="mono">.env</span> içindeki <span class="mono">ZAYNORA_PAYMENT_CREDITS</span>, <span class="mono">ZAYNORA_PAYMENT_SHOPIER</span> ve <span class="mono">ZAYNORA_CREDITS_PER_TL</span> ile belirlenir; buradaki ayar onların üzerine yazar.</div>
+                </div>`;
         } else if (state.tab === 'badges') {
             const d = state.badgeDraft;
             body = `
@@ -627,6 +661,7 @@ window.ZaynoraAdmin = (() => {
                 <button type="button" class="dev-btn small ${state.tab === 'bot_vers' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('bot_vers')">Bot Onay (${ov.pending_bot_verifications || 0})</button>
                 <button type="button" class="dev-btn small ${state.tab === 'bots' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('bots')">Botlar (${state.bots.length})</button>
                 <button type="button" class="dev-btn small ${state.tab === 'store' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('store')"><span class="ms-icon" style="font-size:16px;">storefront</span><span>Mağaza &amp; Fiyatlar (${(state.storeItems || []).length})</span></button>
+                <button type="button" class="dev-btn small ${state.tab === 'payments' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('payments')"><span class="ms-icon" style="font-size:16px;">toll</span><span>Ödeme &amp; Kredi</span></button>
                 <button type="button" class="dev-btn small ${state.tab === 'tag_icons' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('tag_icons')"><span class="ms-icon" style="font-size:16px;">loyalty</span><span>Etiket İkonları (${(state.guildTagIcons || []).length})</span></button>
                 <button type="button" class="dev-btn small ${state.tab === 'badges' ? 'dev-btn-primary' : 'dev-btn-tonal'}" onclick="ZaynoraAdmin.setTab('badges')">Rozetler (${state.badges.length})</button>
             </div>
@@ -763,6 +798,31 @@ window.ZaynoraAdmin = (() => {
         openUserEdit: (uname) => { const u = state.users.find((x) => x.username === uname); if (!u) return; state.modalMode = 'user'; state.modalData = { ...u, badge_ids: (u.badges || []).map((b) => b.id) }; renderEditModal(); },
         openCommEdit: (pubID) => { const c = state.communities.find((x) => x.public_id === pubID); if (!c) return; state.modalMode = 'comm'; state.modalData = { ...c, badge_ids: (c.badges || []).map((b) => b.id) }; renderEditModal(); },
         openBotEdit: (pubID) => { const b = state.bots.find((x) => x.public_id === pubID); if (!b) return; state.modalMode = 'bot'; state.modalData = { ...b, badge_ids: (b.badges || []).map((x) => x.id) }; renderEditModal(); },
+        savePaymentSettings: async () => {
+            try {
+                state.paymentSettings = await api('/api/admin/payment-settings', {
+                    method: 'PUT',
+                    body: JSON.stringify({
+                        credits_enabled: Boolean(document.getElementById('admPayCredits')?.checked),
+                        shopier_enabled: Boolean(document.getElementById('admPayShopier')?.checked),
+                        credits_per_tl: Number(document.getElementById('admPayRate')?.value || 10)
+                    })
+                });
+                toast('Ödeme ayarları kaydedildi');
+                render(false);
+            } catch (e) { toast(e.message); }
+        },
+        grantCredits: async () => {
+            const username = (document.getElementById('admCreditUser')?.value || '').trim();
+            const amount = Math.trunc(Number(document.getElementById('admCreditAmount')?.value || 0));
+            const reason = (document.getElementById('admCreditReason')?.value || '').trim();
+            if (!username || !amount) { toast('Kullanıcı adı ve miktar gir'); return; }
+            try {
+                const res = await api('/api/admin/credits', { method: 'POST', body: JSON.stringify({ username, amount, reason }) });
+                toast(`@${res.username}: yeni bakiye ${Number(res.credits).toLocaleString('tr-TR')} kredi`);
+                const amt = document.getElementById('admCreditAmount'); if (amt) amt.value = '';
+            } catch (e) { toast(e.message); }
+        },
         openStoreItemEdit: (id) => { const it = (state.storeItems || []).find((x) => x.id === id); if (!it) return; state.modalMode = 'store_item'; state.modalData = { ...it }; renderEditModal(); },
         openTagIconEdit: (id) => { const ic = (state.guildTagIcons || []).find((x) => x.id === id); if (!ic) return; state.modalMode = 'tag_icon'; state.modalData = { ...ic }; renderEditModal(); },
         setModalProp: (k, v) => { if (state.modalData) { state.modalData[k] = v; renderEditModal(); } },
