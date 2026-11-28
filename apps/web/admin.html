@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAYNORA — Yönetici Kontrol Paneli</title>
+    <link rel="icon" type="image/png" href="/img/zaynora-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="/css/developer.css?v=35">
+    <link rel="stylesheet" href="/css/admin.css?v=35">
+</head>
+
+<body>
+    <header class="dev-topbar">
+        <div class="dev-topbar-inner">
+            <div class="dev-brand-group">
+                <a class="dev-brand" href="/admin">
+                    <div class="dev-brand-badge" style="background:linear-gradient(135deg,#ef4444,#8b5cf6);"><span class="ms-icon">admin_panel_settings</span></div>
+                    <div class="dev-brand-copy">
+                        <strong>ZAYNORA <span class="dev-brand-accent">Admin</span></strong>
+                        <span>Canlı Trafik, Sistem Logları, Kullanıcılar, Botlar &amp; Rozetler</span>
+                    </div>
+                </a>
+                <span class="adm-live-pill hidden" id="admLiveIndicator"><span class="adm-live-dot"></span><span>CANLI</span></span>
+            </div>
+            <div class="dev-top-actions">
+                <a class="dev-btn dev-btn-tonal small" href="/status" target="_blank"><span class="ms-icon">monitor_heart</span><span>Status Sayfası</span></a>
+                <a class="dev-btn dev-btn-tonal small" href="/kesfet"><span class="ms-icon">arrow_back</span><span>Platforma Dön</span></a>
+                <button type="button" class="dev-btn dev-btn-danger small hidden" id="admLogoutBtn" onclick="ZaynoraAdmin.logout()"><span class="ms-icon">logout</span><span>Çıkış</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dev-main" id="adminRoot"></main>
+
+    <div class="dev-modal-backdrop hidden" id="admEditModal" onclick="if(event.target===this) ZaynoraAdmin.closeEditModal()">
+        <div class="dev-modal" style="width:min(600px,96vw);max-height:88vh;overflow-y:auto;" id="admEditDialog"></div>
+    </div>
+
+    <div class="dev-toast hidden" id="admToast"></div>
+    <script src="/js/admin.js?v=37"></script>
+</body>
+
+</html>

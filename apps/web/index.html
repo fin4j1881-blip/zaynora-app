@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ZAYNORA — Canlı Dinleme, İzleme ve Topluluk Platformu</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f1115">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZAYNORA">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="icon" type="image/png" href="/img/zaynora-logo.png">
+    <meta property="og:image" content="/img/zaynora-banner.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&family=Pacifico&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="/css/tokens.css?v=27">
+    <link rel="stylesheet" href="/css/components.css?v=27">
+    <link rel="stylesheet" href="/css/layout.css?v=27">
+    <link rel="stylesheet" href="/css/chat-rooms.css?v=27">
+    <link rel="stylesheet" href="/css/features.css?v=40">
+    <link rel="stylesheet" href="/css/social-sync.css?v=27">
+    <link rel="stylesheet" href="/css/platform-v12.css?v=35">
+    <link rel="stylesheet" href="/css/platform-v15.css?v=27">
+    <link rel="stylesheet" href="/css/platform-v18.css?v=40">
+    <link rel="stylesheet" href="/css/platform-v19.css?v=27">
+    <link rel="stylesheet" href="/css/platform-v20.css?v=27">
+    <link rel="stylesheet" href="/css/platform-v21.css?v=27">
+    <link rel="stylesheet" href="/css/platform-v23.css?v=35">
+    <link rel="stylesheet" href="/css/platform-v36.css?v=40">
+    <link rel="stylesheet" href="/css/platform-v37.css?v=40">
+    <link rel="stylesheet" href="/css/webgl-profil-efekti.css?v=43">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="nav-rail" id="navRail" aria-label="Topluluklar ve Hızlı Erişim">
+            <button type="button" class="rail-icon-btn rail-home-btn has-brand-logo active" id="homeRailBtn" data-tooltip="Ana Menü &amp; Keşfet" onclick="App.goHome()">
+                <img src="/img/zaynora-logo.png" alt="ZAYNORA">
+            </button>
+            <div class="dm-unread-rail" id="dmUnreadRail"></div>
+            <div class="rail-divider"></div>
+            <div class="sidebar-comms-rail" id="sidebarCommunitiesRail"></div>
+        </aside>
+        <aside class="context-sidebar" id="contextSidebar" aria-label="Menü ve Kanallar">
+            <div class="ctx-body" id="contextSidebarBody">
+                <div class="ctx-home-pane" id="contextHomePane">
+                    <div class="ctx-brand-head" onclick="App.navigate('discover')">
+                        <img src="/img/zaynora-logo.png" alt="ZAYNORA" class="brand-mark-img">
+                        <div class="brand-copy">
+                            <span class="brand-name">ZAYNORA</span>
+                            <span class="brand-tag">Canlı Sahne</span>
+                        </div>
+                    </div>
+
+                    <div class="ctx-section-title">PLATFORM</div>
+                    <nav class="ctx-nav">
+                        <button class="m3-nav-item" data-view="discover" onclick="App.navigate('discover')">
+                            <span class="m3-nav-pill"><span class="ms-icon">explore</span></span>
+                            <span class="m3-nav-label">Keşfet</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="youtube" onclick="App.navigate('youtube')">
+                            <span class="m3-nav-pill"><span class="ms-icon">smart_display</span></span>
+                            <span class="m3-nav-label">YouTube</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="playlists" onclick="App.navigate('playlists')">
+                            <span class="m3-nav-pill"><span class="ms-icon">queue_music</span></span>
+                            <span class="m3-nav-label">Playlistler</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="communities" onclick="App.navigate('communities')">
+                            <span class="m3-nav-pill"><span class="ms-icon">hub</span></span>
+                            <span class="m3-nav-label">Topluluklar</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="rooms" onclick="App.navigate('rooms')">
+                            <span class="m3-nav-pill"><span class="ms-icon">podcasts</span></span>
+                            <span class="m3-nav-label">Odalar</span>
+                            <span class="nav-chip-count" id="roomsNavCount">0</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="friends" onclick="App.navigate('friends')">
+                            <span class="m3-nav-pill">
+                                <span class="ms-icon">group</span>
+                                <span class="unread-badge hidden" id="friendsNavBadge">0</span>
+                            </span>
+                            <span class="m3-nav-label">Arkadaşlar</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="store" onclick="App.navigate('store')">
+                            <span class="m3-nav-pill"><span class="ms-icon">auto_awesome</span></span>
+                            <span class="m3-nav-label">Market</span>
+                        </button>
+                        <button class="m3-nav-item" data-view="bots" onclick="App.navigate('bots')">
+                            <span class="m3-nav-pill"><span class="ms-icon">smart_toy</span></span>
+                            <span class="m3-nav-label">Botlar</span>
+                        </button>
+                    </nav>
+                    <div class="ctx-dm-divider"></div>
+                    <div class="ctx-dm-section" id="ctxHomeDmSection">
+                        <div class="ctx-dm-head">
+                            <span>Direkt Mesajlar</span>
+                            <button type="button" class="m3-icon-btn xs" title="Yeni DM Başlat" onclick="document.getElementById('dmAddPeerInput')?.focus()"><span class="ms-icon" style="font-size:16px;">add</span></button>
+                        </div>
+                        <div class="ctx-dm-add-row">
+                            <input type="text" id="dmAddPeerInput" class="m3-input" placeholder="@kullanici veya ID..." onkeydown="if(event.key==='Enter') ZaynoraRoomsDM.addDMPeerFromInput()">
+                            <button type="button" class="m3-icon-btn xs" onclick="ZaynoraRoomsDM.addDMPeerFromInput()" title="Ekle"><span class="ms-icon" style="font-size:17px;">person_add</span></button>
+                        </div>
+                        <div class="ctx-dm-list" id="dmPeerList"></div>
+                    </div>
+                </div>
+
+                <!-- 2. AKTİF TOPLULUK KANALLARI (SEÇİLİ TOPLULUKTA GÖSTERİLİR) -->
+                <div class="ctx-comm-pane hidden" id="contextCommunityPane"></div>
+            </div>
+
+            <!-- HER ZAMAN EN ALTTA SABİT SES DURUMU + KULLANICI KARTI -->
+            <div class="ctx-footer">
+                <div class="voice-status-bar hidden" id="voiceStatusBar"></div>
+                <div class="sidebar-user-dock" id="sidebarUserDock"></div>
+            </div>
+            <div class="ctx-resizer" id="ctxResizer" title="Kenar çubuğunu yeniden boyutlandır"></div>
+        </aside>
+
+        <!-- ANA İÇERİK ALANI -->
+        <div class="main-column">
+            <main class="stage-viewport" id="stageViewport">
+                <!-- 0. MİSAFİR TANITIM SAYFASI -->
+                <section id="view-landing" class="view-section hidden"></section>
+
+                <!-- 1. KEŞFET: CANLI KULLANICI KARTLARI -->
+                <section id="view-discover" class="view-section hidden">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">CANLI TOPLULUK AKIŞI</div>
+                            <h1>Kim ne izliyor, kim ne dinliyor</h1>
+                            <p>Sayfa yenilemeden herkesin anlık durumunu ve çaldığı saniyeyi takip et; karta tıkla ve profili aç.</p>
+                        </div>
+                        <div class="filter-chips" id="discoverStatusFilters">
+                            <button class="m3-chip active" data-filter="all" onclick="App.setDiscoverFilter('all')">Tümü</button>
+                            <button class="m3-chip" data-filter="listening" onclick="App.setDiscoverFilter('listening')">
+                                <span class="ms-icon">graphic_eq</span> Dinleyenler
+                            </button>
+                            <button class="m3-chip" data-filter="online" onclick="App.setDiscoverFilter('online')">
+                                <span class="dot-inline online"></span> Çevrimiçi
+                            </button>
+                            <button class="m3-chip" data-filter="dnd" onclick="App.setDiscoverFilter('dnd')">
+                                <span class="dot-inline dnd"></span> Rahatsız Etmeyin
+                            </button>
+                            <button class="m3-chip" data-filter="offline" onclick="App.setDiscoverFilter('offline')">
+                                <span class="dot-inline offline"></span> Offline
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="quick-broadcast-card">
+                        <div class="qb-left">
+                            <span class="ms-icon qb-ico">podcasts</span>
+                            <div>
+                                <strong>Ne Dinliyorsun?</strong>
+                                <span>YouTube / YT Music linki veya parça adı yaz — çaldığın an profilinde canlı yayınlanır</span>
+                            </div>
+                        </div>
+                        <div class="qb-form">
+                            <input type="text" id="quickShareInput" class="m3-input" placeholder="Şarkı adı veya YouTube linki..." onkeydown="if(event.key==='Enter') App.handleQuickShare()">
+                            <button class="m3-btn m3-btn-filled" onclick="App.handleQuickShare()">
+                                <span class="ms-icon">play_arrow</span>
+                                <span>Çal</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cards-grid" id="usersGrid"></div>
+                </section>
+
+                <!-- 2. YOUTUBE KEŞİF & ARAMA -->
+                <section id="view-youtube" class="view-section hidden">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">ANAHTARSIZ YOUTUBE MOTORU</div>
+                            <h1>Şarkı ve Video Keşfet</h1>
+                            <p>İstediğin parçayı ara, doğrudan çal veya kendi çalma listelerine ekle.</p>
+                        </div>
+                    </div>
+
+                    <div class="yt-search-bar">
+                        <div class="yt-search-input-wrap">
+                            <span class="ms-icon">search</span>
+                            <input type="text" id="ytQueryInput" placeholder="Sanatçı, şarkı adı veya YouTube linki yazın..." onkeydown="if(event.key==='Enter') App.searchYouTube()">
+                        </div>
+                        <button class="m3-btn m3-btn-filled" onclick="App.searchYouTube()">
+                            <span class="ms-icon">search</span>
+                            <span>Ara</span>
+                        </button>
+                    </div>
+
+                    <div class="yt-quick-tags">
+                        <button class="m3-chip" onclick="App.searchYouTube('Popüler Türkçe Şarkılar')"><span class="ms-icon">local_fire_department</span> Popüler Türkçe</button>
+                        <button class="m3-chip" onclick="App.searchYouTube('Türkçe Pop')">Türkçe Pop</button>
+                        <button class="m3-chip" onclick="App.searchYouTube('Türkçe Rap')">Türkçe Rap</button>
+                        <button class="m3-chip" onclick="App.searchYouTube('Türkçe Akustik Şarkılar')">Türkçe Akustik</button>
+                        <button class="m3-chip" onclick="App.searchYouTube('Anadolu Rock')">Anadolu Rock</button>
+                    </div>
+
+                    <div id="ytResultsGrid" class="yt-grid"></div>
+                </section>
+
+                <!-- 2B. BOTLARI KEŞFET (/botlar) -->
+                <section id="view-bots" class="view-section hidden">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">HERKESE AÇIK BOT DİZİNİ</div>
+                            <h1>Botları Keşfet</h1>
+                            <p>Canlı WebSocket botlarını durumlarıyla incele, etiketlere göre filtrele ve tek tıkla topluluğuna ekle.</p>
+                        </div>
+                        <a class="m3-btn m3-btn-tonal" href="/api" target="_blank" rel="noopener" style="text-decoration:none;">
+                            <span class="ms-icon">code</span>
+                            <span>Geliştirici Portalı (/api)</span>
+                            <span class="ms-icon" style="font-size:16px;">open_in_new</span>
+                        </a>
+                    </div>
+
+                    <div class="yt-search-bar" style="margin-bottom:14px;">
+                        <div class="yt-search-input-wrap">
+                            <span class="ms-icon">search</span>
+                            <input type="text" id="botsSearchInput" placeholder="Bot adı, @etiket#0000, geliştirici veya özellik ara..." oninput="ZaynoraBots.onSearchInput(this.value)">
+                        </div>
+                        <button type="button" class="m3-btn m3-btn-tonal" onclick="ZaynoraBots.refreshBots()">
+                            <span class="ms-icon">refresh</span>
+                            <span>Yenile</span>
+                        </button>
+                    </div>
+
+                    <div class="filter-chips" id="botsTagChips" style="margin-bottom:18px;"></div>
+                    <div id="botsDiscoverGrid" class="bots-grid"></div>
+                </section>
+
+                <!-- 3. ÇALMA LİSTELERİ (PLAYLISTLER + YOUTUBE AKTARMA) -->
+                <section id="view-playlists" class="view-section hidden">
+                    <div id="playlistsRoot"></div>
+                </section>
+
+                <!-- 4. TOPLULUKLAR DİZİNİ -->
+                <section id="view-communities" class="view-section hidden">
+                    <div id="communitiesRoot"></div>
+                </section>
+
+                <!-- 5. TOPLULUK ALANI (SOL KANALLAR + SOHBET/SES + SAĞ ÜYELER) -->
+                <section id="view-community-detail" class="view-section comm-view-full hidden">
+                    <div id="communityDetailRoot" class="comm-detail-root"></div>
+                </section>
+
+                <!-- 6. ODALAR LİSTESİ -->
+                <section id="view-rooms" class="view-section hidden">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">ORTAK DİNLEME &amp; İZLEME</div>
+                            <h1>Canlı Odalar</h1>
+                            <p>Her kullanıcı aynı anda en fazla 1 aktif oda açabilir; siteden ayrıldığında odan otomatik kapanır.</p>
+                        </div>
+                        <button class="m3-btn m3-btn-filled" onclick="ZaynoraRoomsDM.openCreateRoomModal()">
+                            <span class="ms-icon">add</span>
+                            <span>Yeni Oda Kur</span>
+                        </button>
+                    </div>
+                    <div class="rooms-grid" id="roomsGrid"></div>
+                </section>
+
+                <!-- 7. ODA DETAY SAHNESİ -->
+                <section id="view-room-detail" class="view-section hidden">
+                    <div id="roomDetailRoot"></div>
+                </section>
+
+                <!-- 8. TAM SAYFA DİREKT MESAJLAR (DM) -->
+                <section id="view-dm" class="view-section dm-view-full hidden">
+                    <div class="dm-workspace dm-unified-stage" id="dmWorkspace">
+                        <div class="dm-thread-panel">
+                            <div class="dm-thread-head" id="dmThreadHead">
+                                <div class="dm-empty-head">Bir kişi seçerek sohbete başlayın</div>
+                            </div>
+                            <div id="dmCallStageMount"></div>
+                            <div class="dm-messages-scroll" id="dmMessagesScroll">
+                                <div class="empty-state">
+                                    <span class="ms-icon">forum</span>
+                                    <h3>Direkt Mesajlar</h3>
+                                    <p>Soldaki listeden bir kişi seçin veya bir kullanıcının profilinden mesaj başlatın.</p>
+                                </div>
+                            </div>
+                            <div class="dm-typing-bar hidden" id="dmTypingBar"></div>
+                            <div class="dm-privacy-notice hidden" id="dmPrivacyNotice"></div>
+                            <div class="dm-composer dm-composer-box" id="dmComposer">
+                                <input type="file" id="dmFileInput" hidden onchange="ZaynoraRoomsDM.handleDMFileSelected(this)">
+                                <div class="dm-input-shell">
+                                    <button type="button" class="m3-icon-btn sm" id="dmAttachBtn" title="Dosya, Müzik veya GIF Ekle" onclick="ZaynoraRoomsDM.toggleDMAttachMenu(this)">
+                                        <span class="ms-icon">add_circle</span>
+                                    </button>
+                                    <textarea rows="1" id="dmMessageInput" class="m3-input" placeholder="Mesajınızı yazın..." oninput="ZaynoraRoomsDM.emitTyping();ZaynoraCommExtras.autoGrowInput(this)" onkeydown="ZaynoraCommExtras.handleComposerKeydown(event, () => ZaynoraRoomsDM.sendDM())"></textarea>
+                                    <button type="button" class="m3-icon-btn sm" title="Çıkartmalar (Premium)" onclick="ZaynoraStickersV37.toggleStickerPicker(this, 'dm')"><span class="ms-icon">sticky_note_2</span></button>
+                                    <button type="button" class="m3-icon-btn sm" title="Emojiler" onclick="ZaynoraCommExtras.toggleEmojiPicker(this, 'dmMessageInput')"><span class="ms-icon">mood</span></button>
+                                    <button type="button" class="dm-send-circle" title="Gönder" onclick="ZaynoraRoomsDM.sendDM()">
+                                        <span class="ms-icon">send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. ARKADAŞLAR & İSTEKLER & ENGEL -->
+                <section id="view-friends" class="view-section hidden">
+                    <div class="section-header">
+                        <div>
+                            <div class="eyebrow">SOSYAL BAĞLANTILAR</div>
+                            <h1>Arkadaşlar &amp; İstekler</h1>
+                            <p>Kullanıcı adı veya 12 haneli kullanıcı ID'si ile arkadaş ekle, gelen istekleri yönet veya engellemeleri düzenle.</p>
+                        </div>
+                        <div class="my-id-pill hidden" id="myPublicIdChip" onclick="ZaynoraRoomsDM.copyMyId()" title="Kopyalamak için tıkla">
+                            <span class="ms-icon">badge</span>
+                            <span class="mono" id="myPublicIdValue">—</span>
+                            <span class="ms-icon">content_copy</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-broadcast-card">
+                        <div class="qb-left">
+                            <span class="ms-icon qb-ico">person_add</span>
+                            <div>
+                                <strong>Arkadaş Ekle</strong>
+                                <span>Arkadaşının kullanıcı adını (ör: deniz) veya 12 haneli kullanıcı ID'sini girerek istek gönder.</span>
+                            </div>
+                        </div>
+                        <div class="qb-form">
+                            <input type="text" id="friendAddInput" class="m3-input" placeholder="Kullanıcı adı veya ID..." onkeydown="if(event.key==='Enter') ZaynoraRoomsDM.sendFriendRequestFromInput()">
+                            <button class="m3-btn m3-btn-filled" onclick="ZaynoraRoomsDM.sendFriendRequestFromInput()">
+                                <span class="ms-icon">person_add</span>
+                                <span>İstek Gönder</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-chips" id="friendsTabChips" style="margin-bottom:20px;">
+                        <button class="m3-chip active" data-ftab="friends" onclick="ZaynoraRoomsDM.setFriendsTab('friends')">Arkadaşlarım</button>
+                        <button class="m3-chip" data-ftab="incoming" onclick="ZaynoraRoomsDM.setFriendsTab('incoming')">Gelen İstekler</button>
+                        <button class="m3-chip" data-ftab="outgoing" onclick="ZaynoraRoomsDM.setFriendsTab('outgoing')">Gönderilenler</button>
+                        <button class="m3-chip" data-ftab="blocked" onclick="ZaynoraRoomsDM.setFriendsTab('blocked')">Engellenenler</button>
+                    </div>
+
+                    <div id="friendsContentGrid" class="cards-grid"></div>
+                </section>
+
+                <!-- 10. ZAYNORA PREMIUM & KOZMETİK MAĞAZASI -->
+                <section id="view-store" class="view-section hidden">
+                    <div id="storeView"></div>
+                </section>
+
+            </main>
+
+            <!-- ZERO-FLASH SYNCHRONOUS ROUTE PRE-HYDRATION -->
+            <script>
+                (function () {
+                    var p = (location.pathname.replace(/\/+$/, '') || '/');
+                    var isComm = p.indexOf('/server/') === 0 || p.indexOf('/topluluk/') === 0 || p.indexOf('/davet/') === 0;
+                    var v = isComm ? 'community-detail' : (p === '/' ? 'landing' : 'discover');
+                    if (p.indexOf('/youtube') === 0) v = 'youtube';
+                    else if (p.indexOf('/botlar') === 0) v = 'bots';
+                    else if (p.indexOf('/playlistler') === 0 || p.indexOf('/playlist/') === 0) v = 'playlists';
+                    else if (p.indexOf('/topluluklar') === 0) v = 'communities';
+                    else if (p === '/odalar') v = 'rooms';
+                    else if (p.indexOf('/oda/') === 0) v = 'room-detail';
+                    else if (p.indexOf('/dm') === 0) v = 'dm';
+                    else if (p.indexOf('/arkadaslar') === 0) v = 'friends';
+                    else if (p.indexOf('/magaza') === 0) v = 'store';
+                    var sec = document.getElementById('view-' + v);
+                    if (sec) sec.classList.remove('hidden');
+                    var sv = document.getElementById('stageViewport');
+                    if (sv) sv.classList.toggle('fullbleed-view', v === 'dm' || isComm);
+                    var hp = document.getElementById('contextHomePane');
+                    var cp = document.getElementById('contextCommunityPane');
+                    if (hp) hp.classList.toggle('hidden', isComm);
+                    if (cp) cp.classList.toggle('hidden', !isComm);
+                    var hb = document.getElementById('homeRailBtn');
+                    if (hb) hb.classList.toggle('active', !isComm);
+                    var navKey = v === 'room-detail' ? 'rooms' : (isComm ? 'communities' : v);
+                    document.querySelectorAll('.m3-nav-item').forEach(function (b) {
+                        b.classList.toggle('active', b.getAttribute('data-view') === navKey);
+                    });
+                })();
+            </script>
+        </div>
+    </div>
+
+    <!-- MOBİL ÇEKMECE ARKA PLANI VE TEMİZ 5 SEKMELİ ALT ÇUBUK (<= 860PX) -->
+    <div class="mob-drawer-backdrop hidden" id="mobDrawerBackdrop" onclick="App.closeMobileContextDrawer()"></div>
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobil Menü">
+        <button class="m3-nav-item" data-view="discover" onclick="App.navigate('discover')">
+            <span class="m3-nav-pill"><span class="ms-icon">explore</span></span>
+            <span class="m3-nav-label">Keşfet</span>
+        </button>
+        <button class="m3-nav-item" data-view="communities" onclick="App.navigate('communities')">
+            <span class="m3-nav-pill"><span class="ms-icon">hub</span></span>
+            <span class="m3-nav-label">Topluluklar</span>
+        </button>
+        <button class="m3-nav-item" onclick="App.openMobileServersDrawer()">
+            <span class="m3-nav-pill"><span class="ms-icon">dns</span></span>
+            <span class="m3-nav-label">Sunucular</span>
+        </button>
+        <button class="m3-nav-item" onclick="App.openMobileHomeDrawer()">
+            <span class="m3-nav-pill">
+                <span class="ms-icon">menu</span>
+                <span class="unread-badge hidden" data-sync-badge="friends">0</span>
+            </span>
+            <span class="m3-nav-label">Menü</span>
+        </button>
+        <button class="m3-nav-item" onclick="App.state.me ? ZaynoraSettingsModal.open('account') : App.openAuthModal('login')">
+            <span class="m3-nav-pill"><span class="ms-icon">settings</span></span>
+            <span class="m3-nav-label">Ayarlar</span>
+        </button>
+    </nav>
+
+    <!-- KALICI YÜZEN YOUTUBE / VİDEO SAHNESİ -->
+    <div class="video-stage is-minimized" id="videoStage">
+        <div class="vs-header">
+            <div class="vs-title-wrap">
+                <span class="live-dot-mini"></span>
+                <span id="vsTitle">YouTube Oynatıcı</span>
+            </div>
+            <div class="vs-actions">
+                <button class="m3-icon-btn" onclick="ZaynoraPlayer.toggleVideoStage(false)" title="Videoyu Gizle (Ses Çalmaya Devam Eder)">
+                    <span class="ms-icon">keyboard_arrow_down</span>
+                </button>
+            </div>
+        </div>
+        <div class="vs-embed" id="videoStageBody">
+            <div id="playerHostBox" class="player-host-box">
+                <div id="ytPlayerMount"></div>
+                <video id="rawVideoEl" class="raw-video-el hidden" playsinline></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- KALICI ALT MEDYA ÇUBUĞU -->
+    <div class="player-dock hidden" id="playerDock">
+        <div class="pd-track">
+            <img id="pdThumb" src="" alt="" class="pd-thumb">
+            <div class="pd-meta">
+                <div class="pd-title" id="pdTitle">Parça seçilmedi</div>
+                <div class="pd-author" id="pdAuthor">—</div>
+            </div>
+        </div>
+
+        <div class="pd-controls-wrap">
+            <div class="pd-buttons">
+                <button class="m3-icon-btn" onclick="ZaynoraPlayer.seekBy(-10)" title="10 Saniye Geri">
+                    <span class="ms-icon">replay_10</span>
+                </button>
+                <button class="m3-icon-btn" id="pdPlayBtn" onclick="ZaynoraPlayer.togglePlay()" title="Oynat / Duraklat">
+                    <span class="ms-icon" id="pdPlayIcon">play_arrow</span>
+                </button>
+                <button class="m3-icon-btn" onclick="ZaynoraPlayer.seekBy(10)" title="10 Saniye İleri">
+                    <span class="ms-icon">forward_10</span>
+                </button>
+                <button class="m3-icon-btn" onclick="ZaynoraPlayer.playNext()" title="Sıradaki">
+                    <span class="ms-icon">skip_next</span>
+                </button>
+                <button class="m3-chip small" id="pdVideoToggleBtn" onclick="ZaynoraPlayer.toggleVideoStage()">
+                    <span class="ms-icon">picture_in_picture_alt</span>
+                    <span>Video</span>
+                </button>
+                <button class="m3-icon-btn" onclick="ZaynoraPlaylists.openAddCurrentTrackModal()" title="Çalma Listesine Ekle">
+                    <span class="ms-icon">playlist_add</span>
+                </button>
+            </div>
+            <div class="pd-scrubber">
+                <span class="mono pd-time" id="pdElapsed">0:00</span>
+                <input type="range" id="pdSeekRange" min="0" max="1000" value="0" class="m3-slider">
+                <span class="mono pd-time" id="pdDuration">0:00</span>
+            </div>
+        </div>
+
+        <div class="pd-right">
+            <button class="m3-chip small" id="pdSyncBtn" onclick="ZaynoraListenSync.togglePopover()" title="Dinleyenler &amp; Canlı Bağlantı">
+                <span class="ms-icon">bluetooth_audio</span>
+            </button>
+            <button class="m3-icon-btn" id="pdMuteBtn" onclick="ZaynoraPlayer.toggleMute()" title="Sesi Kapat/Aç">
+                <span class="ms-icon" id="pdVolumeIcon">volume_up</span>
+            </button>
+            <input type="range" id="pdVolumeRange" min="0" max="100" value="80" class="m3-slider vol">
+            <button class="m3-icon-btn" onclick="ZaynoraPlayer.stop()" title="Oynatıcıyı Kapat">
+                <span class="ms-icon">close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- CANLI DİNLEME BAĞLANTI POPOVER -->
+    <div class="listen-sync-popover hidden" id="listenSyncPopover"></div>
+
+    <!-- KLIPY GIF SEÇİCİ POPOVER -->
+    <div class="gif-picker-popover hidden" id="gifPickerPopover">
+        <div class="gp-head">
+            <div class="gp-search-wrap">
+                <span class="ms-icon" style="font-size:18px;">search</span>
+                <input type="text" id="gifSearchInput" placeholder="KLIPY'de GIF ara..." autocomplete="off">
+            </div>
+            <button class="m3-icon-btn" onclick="App.closeGifPicker()" title="Kapat">
+                <span class="ms-icon">close</span>
+            </button>
+        </div>
+        <div class="gp-grid" id="gifPickerGrid"></div>
+        <div class="gp-foot">KLIPY tarafından sağlanır</div>
+    </div>
+
+    <!-- YUMUŞAK ANİMASYONLU SABİT KENAR ÇUBUĞU TOOLTIP -->
+    <div class="rail-floating-tooltip" id="railTooltip"></div>
+
+    <!-- ANİMASYONLU PROFİL PENCERESİ -->
+    <div class="m3-modal-backdrop" id="profileModal" onclick="if(event.target===this) M3UI.closeModal('profileModal')">
+        <div class="pm-frame-shell">
+            <div class="m3-modal-dialog profile-dialog">
+                <div class="pm-effect-clip" id="profileEffectClip">
+                    <canvas class="pm-decoration-overlay" id="profileDecorCanvas"></canvas>
+                </div>
+                <div class="pm-scroll-shell">
+                    <div class="pm-banner-wrap" id="pmBannerWrap">
+                        <div class="pm-banner-scrim"></div>
+                        <div class="pm-top-badges">
+                            <button class="pm-close-btn" onclick="M3UI.closeModal('profileModal')" title="Kapat">
+                                <span class="ms-icon">close</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pm-body" id="profileModalBody"></div>
+                </div>
+            </div>
+            <img class="pm-frame-overlay hidden" id="profileFrameOverlay" alt="" decoding="async">
+        </div>
+    </div>
+
+    <!-- PROFİL DÜZENLEME MODALI -->
+    <div class="m3-modal-backdrop" id="editProfileModal" onclick="if(event.target===this) M3UI.closeModal('editProfileModal')">
+        <div class="m3-modal-dialog edit-profile-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Profilini Özelleştir</h2>
+                    <p>Banner, fotoğraf, font, gradyan ve süslerini canlı önizle.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('editProfileModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+
+            <div class="ep-layout-grid">
+                <div class="ep-col-preview">
+                    <div class="ep-preview-card">
+                        <div class="ep-effect-clip" id="editEffectClip">
+                            <canvas class="ep-preview-decor" id="editDecorPreviewCanvas"></canvas>
+                        </div>
+                        <img class="ep-frame-overlay hidden" id="editFrameOverlay" alt="" decoding="async">
+                        <div class="ep-preview-banner" id="epPreviewBanner"></div>
+                        <div class="ep-preview-row">
+                            <div class="ep-preview-avatar" id="epPreviewAvatar"></div>
+                            <div class="ep-preview-name" id="epPreviewName"></div>
+                        </div>
+                        <div class="ep-upload-actions" style="padding:0 14px 14px;">
+                            <label class="m3-btn m3-btn-tonal small">
+                                <span class="ms-icon">photo_camera</span><span>Avatar</span>
+                                <input type="file" accept="image/*" hidden onchange="App.uploadProfileImage(this, 'avatar')">
+                            </label>
+                            <label class="m3-btn m3-btn-tonal small">
+                                <span class="ms-icon">wallpaper</span><span>Banner</span>
+                                <input type="file" accept="image/*" hidden onchange="App.uploadProfileImage(this, 'banner')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="ep-presets ep-prem-lockable" id="epFieldBannerPresets">
+                        <span class="field-label">Hazır Banner Temaları</span>
+                        <div class="preset-swatches" id="bannerPresetList"></div>
+                    </div>
+                    <div class="ep-colors-row">
+                        <span class="field-label">Vurgu &amp; Avatar Rengi</span>
+                        <div class="color-dots" id="accentColorSwatches"></div>
+                    </div>
+                </div>
+
+                <div class="ep-col-fields">
+                    <label class="m3-field">
+                        <span>Görünen Ad (maks 24 karakter)</span>
+                        <input type="text" id="epDisplayName" class="m3-input" maxlength="24" oninput="ZaynoraProfileStore.refreshEditPreview()">
+                    </label>
+                    <label class="m3-field">
+                        <span>Biyografi</span>
+                        <textarea id="epBio" class="m3-textarea" rows="2" maxlength="180" placeholder="Müzik zevkinden bahset..."></textarea>
+                    </label>
+                    <div class="ep-form-grid">
+                        <div class="m3-field ep-prem-lockable" id="epFieldAvatarDecor"><span>Avatar Süsü</span><div id="editAvatarDecorMount"></div></div>
+                        <div class="m3-field ep-prem-lockable" id="epFieldCardEffect"><span>Kart Efekti</span><div id="editEffectSelectMount"></div></div>
+                    </div>
+                    <div class="m3-field">
+                        <span>İsim Plakası (Üye &amp; DM Satırları)</span>
+                        <div id="editNameplateMount"></div>
+                    </div>
+                    <div class="m3-field ep-prem-lockable" id="epFieldNameFont">
+                        <span>İsim Fontu</span>
+                        <div class="name-style-grid" id="editNameFontMount"></div>
+                    </div>
+                    <div class="m3-field ep-prem-lockable" id="epFieldNameGrad">
+                        <span>İsim Renk Gradyanı (Sol → Sağ Özel veya Hazır)</span>
+                        <div id="editNameGradMount"></div>
+                    </div>
+                    <div class="m3-field ep-prem-lockable" id="epFieldCardBg"><span>Profil Kart Rengi (Düz veya Gradyan)</span><div id="editCardBgMount"></div></div>
+                    <div class="m3-field">
+                        <span>Sunucu Etiketi (GUILD TAG — 3. Seviye Sunucular)</span>
+                        <div id="editGuildTagMount"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('editProfileModal')">İptal</button>
+                <button class="m3-btn m3-btn-filled" onclick="App.saveProfile()">Değişiklikleri Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GİRİŞ / KAYIT MODALI -->
+    <div class="m3-modal-backdrop" id="authModal" onclick="if(event.target===this) M3UI.closeModal('authModal')">
+        <div class="m3-modal-dialog auth-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>ZAYNORA Hesabı</h2>
+                    <p>Ücretsiz katıl, benzersiz 12 haneli kimlik ID'ni al ve topluluklara anında bağlan.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('authModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+
+            <div class="m3-segmented" id="authTabs">
+                <button class="seg-btn active" data-mode="login" onclick="App.setAuthMode('login')">Giriş Yap</button>
+                <button class="seg-btn" data-mode="register" onclick="App.setAuthMode('register')">Hesap Oluştur</button>
+            </div>
+
+            <label class="m3-field">
+                <span>Kullanıcı Adı</span>
+                <input type="text" id="authUsername" class="m3-input" maxlength="16" placeholder="ör: eren_dev" autocomplete="username" oninput="App.validateUsernameLive()">
+                <small class="field-hint" id="authUsernameHint">Yalnızca İngilizce harfler (a-z), rakam (0-9), nokta ve alt çizgi (_) · 3-16 karakter.</small>
+            </label>
+
+            <label class="m3-field hidden" id="authDisplayWrap">
+                <span>Görünen Ad</span>
+                <input type="text" id="authDisplayName" class="m3-input" maxlength="24" placeholder="ör: Eren Yılmaz">
+            </label>
+
+            <div class="ep-form-grid hidden" id="authRegisterExtras">
+                <label class="m3-field">
+                    <span>E-posta</span>
+                    <input type="email" id="authEmail" class="m3-input" placeholder="ornek@mail.com" autocomplete="email">
+                </label>
+                <label class="m3-field">
+                    <span>Doğum Tarihi</span>
+                    <input type="date" id="authBirthDate" class="m3-input">
+                </label>
+            </div>
+
+            <label class="m3-field">
+                <span>Şifre</span>
+                <input type="password" id="authPassword" class="m3-input" placeholder="••••••" onkeydown="if(event.key==='Enter') App.submitAuth()">
+            </label>
+
+            <div class="form-error" id="authError"></div>
+
+            <button class="m3-btn m3-btn-filled full" onclick="App.submitAuth()" id="authSubmitBtn">Giriş Yap</button>
+
+            <div class="auth-demo-hint">
+                <span>Devam ederek <a href="/terms" target="_blank" rel="noopener" style="color:var(--md-primary);">Kullanım Koşulları</a> ve <a href="/policy" target="_blank" rel="noopener" style="color:var(--md-primary);">Gizlilik Politikası</a>'nı kabul edersin.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ODA OLUŞTURMA MODALI -->
+    <div class="m3-modal-backdrop" id="createRoomModal" onclick="if(event.target===this) M3UI.closeModal('createRoomModal')">
+        <div class="m3-modal-dialog room-create-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Yeni Oda Kur</h2>
+                    <p>En fazla 1 aktif odan olabilir; siteden ayrıldığında odan otomatik kapanır.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('createRoomModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+
+            <div class="ep-form-grid">
+                <label class="m3-field">
+                    <span>Oda Başlığı</span>
+                    <input type="text" id="newRoomTitle" class="m3-input" placeholder="ör: Gece Sinema & Lo-Fi">
+                </label>
+                <div class="m3-field">
+                    <span>Oda Türü</span>
+                    <div id="roomModeSelectMount"></div>
+                </div>
+            </div>
+
+            <div class="ep-form-grid">
+                <div class="m3-field">
+                    <span>Kategori</span>
+                    <div id="roomCategorySelectMount"></div>
+                </div>
+                <div class="m3-field">
+                    <span>Kişi Limiti</span>
+                    <div id="roomMaxSelectMount"></div>
+                </div>
+            </div>
+
+            <label class="m3-field">
+                <span>Kısa Açıklama</span>
+                <input type="text" id="newRoomDesc" class="m3-input" placeholder="Odada çalacak konseptten bahset...">
+            </label>
+
+            <div class="m3-field">
+                <span>Başlangıç İçeriği (YouTube Ara, Link veya MP4/WebM Yapıştır)</span>
+                <div class="room-yt-picker-row">
+                    <input type="text" id="newRoomMediaQuery" class="m3-input" placeholder="Parça ara ya da YouTube / .mp4 linki gir..." onkeydown="if(event.key==='Enter') ZaynoraRoomsDM.searchRoomPicker()">
+                    <button class="m3-btn m3-btn-tonal" onclick="ZaynoraRoomsDM.searchRoomPicker()">Bul</button>
+                </div>
+                <div id="newRoomSelectedPreview" class="selected-media-preview hidden"></div>
+                <div id="newRoomPickerResults" class="picker-results-list"></div>
+            </div>
+
+            <div class="form-error" id="createRoomError"></div>
+
+            <div class="modal-footer">
+                <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('createRoomModal')">Vazgeç</button>
+                <button class="m3-btn m3-btn-filled" onclick="ZaynoraRoomsDM.submitCreateRoom()">Odayı Başlat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YENİ ÇALMA LİSTESİ / YOUTUBE PLAYLIST AKTARMA MODALI -->
+    <div class="m3-modal-backdrop" id="createPlaylistModal" onclick="if(event.target===this) M3UI.closeModal('createPlaylistModal')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Yeni Playlist Oluştur</h2>
+                    <p>Sıfırdan liste kur veya YouTube çalma listesi linkiyle otomatik aktar.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('createPlaylistModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+
+            <label class="m3-field">
+                <span>Liste Adı</span>
+                <input type="text" id="newPlaylistTitle" class="m3-input" maxlength="80" placeholder="ör: Gece Yolculuğu">
+            </label>
+
+            <label class="m3-field">
+                <span>Açıklama (İsteğe Bağlı)</span>
+                <input type="text" id="newPlaylistDesc" class="m3-input" maxlength="220" placeholder="Tür veya ruh hali...">
+            </label>
+
+            <label class="m3-field">
+                <span>YouTube Playlist Linki (İsteğe Bağlı — Tek Tıkla İçe Aktar)</span>
+                <input type="text" id="newPlaylistYtUrl" class="m3-input" placeholder="https://www.youtube.com/playlist?list=...">
+            </label>
+
+            <div class="m3-field">
+                <span>Görünürlük</span>
+                <div class="m3-segmented" id="newPlaylistVisTabs">
+                    <button type="button" class="seg-btn active" data-vis="1" onclick="ZaynoraPlaylists.setNewPlPublic(true)">Herkese Açık</button>
+                    <button type="button" class="seg-btn" data-vis="0" onclick="ZaynoraPlaylists.setNewPlPublic(false)">Gizli</button>
+                </div>
+            </div>
+
+            <div class="form-error" id="createPlaylistError"></div>
+
+            <div class="modal-footer">
+                <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('createPlaylistModal')">Vazgeç</button>
+                <button class="m3-btn m3-btn-filled" onclick="ZaynoraPlaylists.submitCreatePlaylist()">Oluştur</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARÇAYI ÇALMA LİSTESİNE EKLEME MODALI -->
+    <div class="m3-modal-backdrop" id="addToPlaylistModal" onclick="if(event.target===this) M3UI.closeModal('addToPlaylistModal')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Playlist'e Ekle</h2>
+                    <p id="atpTrackSubtitle">Bu parçayı kendi çalma listelerinden birine kaydet.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('addToPlaylistModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+            <div id="addToPlaylistList" class="picker-results-list" style="max-height:280px;"></div>
+        </div>
+    </div>
+
+    <!-- TOPLULUK OLUŞTURMA VE DAVETLE KATILMA MODALI -->
+    <div class="m3-modal-backdrop" id="createCommunityModal" onclick="if(event.target===this) M3UI.closeModal('createCommunityModal')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2 id="commModalTitle">Topluluk Merkezi</h2>
+                    <p id="commModalSub">Yeni bir topluluk kur veya mevcut bir sunucuya davet linkiyle katıl.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('createCommunityModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+
+            <div class="m3-segmented" id="commModalModeTabs" style="margin-bottom:14px;">
+                <button type="button" class="seg-btn active" data-cmode="create" onclick="ZaynoraCommunities.setCreateModalMode('create')">Yeni Topluluk Kur</button>
+                <button type="button" class="seg-btn" data-cmode="join" onclick="ZaynoraCommunities.setCreateModalMode('join')">Davet Koduyla Katıl</button>
+            </div>
+
+            <div id="createCommPane">
+                <div class="comm-create-preview" id="newCommPreviewCard">
+                    <div class="comm-emblem" id="newCommPreviewEmblem">G</div>
+                    <div class="comm-create-preview-copy">
+                        <div class="comm-create-preview-top">
+                            <strong id="newCommPreviewName">Topluluk Adı</strong>
+                            <span class="pl-pill" id="newCommPreviewVis">Açık</span>
+                        </div>
+                        <p id="newCommPreviewDesc">Sohbet ve sesli salonların burada buluşur.</p>
+                    </div>
+                </div>
+                <label class="m3-field">
+                    <span>Topluluk Adı</span>
+                    <input type="text" id="newCommName" class="m3-input" maxlength="80" placeholder="ör: Gece Dinleyicileri" oninput="ZaynoraCommunities.updateCreatePreview()">
+                </label>
+                <label class="m3-field">
+                    <span>Açıklama</span>
+                    <textarea id="newCommDesc" class="m3-textarea" rows="2" maxlength="260" placeholder="Topluluğun konusundan kısaca bahset..." oninput="ZaynoraCommunities.updateCreatePreview()"></textarea>
+                </label>
+                <div class="ep-form-grid">
+                    <div class="m3-field">
+                        <span>Görünürlük</span>
+                        <div class="m3-segmented" id="newCommVisTabs">
+                            <button type="button" class="seg-btn active" data-vis="1" onclick="ZaynoraCommunities.setNewCommPublic(true)">Açık</button>
+                            <button type="button" class="seg-btn" data-vis="0" onclick="ZaynoraCommunities.setNewCommPublic(false)">Davetli</button>
+                        </div>
+                    </div>
+                    <div class="m3-field">
+                        <span>Simge Rengi</span>
+                        <div class="color-dots" id="newCommColorDots"></div>
+                    </div>
+                </div>
+                <div class="form-error" id="createCommError"></div>
+                <div class="modal-footer">
+                    <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('createCommunityModal')">Vazgeç</button>
+                    <button class="m3-btn m3-btn-filled" onclick="ZaynoraCommunities.submitCreateCommunity()">Topluluğu Kur</button>
+                </div>
+            </div>
+
+            <div id="joinCommPane" class="hidden">
+                <label class="m3-field">
+                    <span>Davet Kodu veya Davet Linki</span>
+                    <input type="text" id="joinCommCodeInput" class="m3-input" placeholder="ör: ZAYNORA26 veya .../davet/ZAYNORA26" onkeydown="if(event.key==='Enter') ZaynoraCommunities.submitJoinByCode()">
+                </label>
+                <p style="font-size:12.5px;color:var(--md-on-surface-variant);margin:6px 0 12px;">Arkadaşından aldığın 8 haneli kodu veya tam davet URL'sini yapıştırıp anında katılabilirsin.</p>
+                <div class="form-error" id="joinCommError"></div>
+                <div class="modal-footer">
+                    <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('createCommunityModal')">İptal</button>
+                    <button class="m3-btn m3-btn-filled" onclick="ZaynoraCommunities.submitJoinByCode()">Topluluğa Katıl</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YENİ KANAL / SESLİ SALON OLUŞTURMA MODALI -->
+    <div class="m3-modal-backdrop" id="createChannelModal" onclick="if(event.target===this) M3UI.closeModal('createChannelModal')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2>Kanal veya Sesli Salon Ekle</h2>
+                    <p>Topluluğuna metin sohbet kanalı ya da sesli görüşme salonu aç.</p>
+                </div>
+                <button class="m3-icon-btn" onclick="M3UI.closeModal('createChannelModal')">
+                    <span class="ms-icon">close</span>
+                </button>
+            </div>
+            <label class="m3-field">
+                <span>Kanal Adı</span>
+                <input type="text" id="newChannelName" class="m3-input" maxlength="60" placeholder="ör: şarkı-önerileri" oninput="if(window.ZaynoraStickersV37) this.value=ZaynoraStickersV37.normalizeChannelName(this.value)" onkeydown="if(event.key==='Enter') ZaynoraCommunities.submitCreateChannel()">
+            </label>
+            <div class="m3-field">
+                <span>Tür</span>
+                <div class="m3-segmented" id="newChannelKindTabs">
+                    <button type="button" class="seg-btn active" data-kind="text" onclick="ZaynoraCommunities.setNewChannelKind('text')">Metin Kanalı</button>
+                    <button type="button" class="seg-btn" data-kind="voice" onclick="ZaynoraCommunities.setNewChannelKind('voice')">Sesli Salon</button>
+                </div>
+            </div>
+            <div class="form-error" id="createChannelError"></div>
+            <div class="modal-footer">
+                <button class="m3-btn m3-btn-text" onclick="M3UI.closeModal('createChannelModal')">Vazgeç</button>
+                <button class="m3-btn m3-btn-filled" onclick="ZaynoraCommunities.submitCreateChannel()">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPLULUK AYARLARI, YASAKLAMA, KATEGORİ, KANAL DÜZENLEME & EKRAN PAYLAŞIMI MODALLARI -->
+    <div class="m3-modal-backdrop" id="communitySettingsModal" onclick="if(event.target===this) M3UI.closeModal('communitySettingsModal')">
+        <div class="m3-modal-dialog comm-settings-dialog" id="communitySettingsDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="commBanModal" onclick="if(event.target===this) M3UI.closeModal('commBanModal')">
+        <div class="m3-modal-dialog" id="commBanDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="commCategoryModal" onclick="if(event.target===this) M3UI.closeModal('commCategoryModal')">
+        <div class="m3-modal-dialog" id="commCategoryDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="commChannelEditModal" onclick="if(event.target===this) M3UI.closeModal('commChannelEditModal')">
+        <div class="m3-modal-dialog" id="commChannelEditDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="screenShareModal" onclick="if(event.target===this) M3UI.closeModal('screenShareModal')">
+        <div class="m3-modal-dialog screen-share-dialog" id="screenShareDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="botInstallModal" onclick="if(event.target===this) M3UI.closeModal('botInstallModal')">
+        <div class="m3-modal-dialog" style="max-width:520px;">
+            <div class="modal-head">
+                <h2 style="font-size:18px;display:flex;align-items:center;gap:8px;">
+                    <span class="ms-icon" style="color:var(--md-primary);">smart_toy</span>
+                    <span>Botu Sunucuya Ekle</span>
+                </h2>
+                <button type="button" class="m3-icon-btn" onclick="M3UI.closeModal('botInstallModal')"><span class="ms-icon">close</span></button>
+            </div>
+            <div id="botInstallModalBody"></div>
+        </div>
+    </div>
+    <div class="m3-modal-backdrop" id="commBoostModal" onclick="if(event.target===this) M3UI.closeModal('commBoostModal')">
+        <div class="m3-modal-dialog" style="max-width:560px;" id="commBoostDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="railFolderModal" onclick="if(event.target===this) M3UI.closeModal('railFolderModal')">
+        <div class="m3-modal-dialog" style="max-width:440px;" id="railFolderDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="platformSettingsModal" onclick="if(event.target===this) ZaynoraSettingsModal.close()">
+        <div class="m3-modal-dialog comm-settings-dialog ps-modal-dialog" id="platformSettingsDialog"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="botDynamicModal" onclick="if(event.target===this) M3UI.closeModal('botDynamicModal')">
+        <div class="m3-modal-dialog" id="botDynamicDialog" style="max-width:480px;"></div>
+    </div>
+    <div class="m3-modal-backdrop" id="deleteAccountModal" onclick="if(event.target===this) M3UI.closeModal('deleteAccountModal')">
+        <div class="m3-modal-dialog" style="max-width:440px;">
+            <div class="modal-header">
+                <div><h2 style="color:var(--md-dnd);">Hesabı Kalıcı Olarak Sil</h2><p>Bu işlem geri alınamaz. Tüm mesajların, botların ve abonelik geçmişin silinir.</p></div>
+                <button type="button" class="m3-icon-btn" onclick="M3UI.closeModal('deleteAccountModal')"><span class="ms-icon">close</span></button>
+            </div>
+            <label class="m3-field">
+                <span>Onay için mevcut şifreni gir</span>
+                <input type="password" id="delAccPasswordInput" class="m3-input" placeholder="••••••" onkeydown="if(event.key==='Enter') ZaynoraSettingsModal.confirmDeleteAccount()">
+            </label>
+            <div class="form-error" id="delAccErr"></div>
+            <div class="modal-footer">
+                <button type="button" class="m3-btn m3-btn-text" onclick="M3UI.closeModal('deleteAccountModal')">Vazgeç</button>
+                <button type="button" class="m3-btn m3-btn-filled" style="background:var(--md-dnd);color:#fff;" onclick="ZaynoraSettingsModal.confirmDeleteAccount()">Kalıcı Olarak Sil</button>
+            </div>
+        </div>
+    </div>
+    <div class="m3-modal-backdrop" id="customStatusModal" onclick="if(event.target===this) M3UI.closeModal('customStatusModal')"><div class="m3-modal-dialog" id="customStatusDialog" style="max-width:460px;"></div></div>
+    <div class="m3-modal-backdrop" id="commNicknameModal" onclick="if(event.target===this) M3UI.closeModal('commNicknameModal')"><div class="m3-modal-dialog" id="commNicknameDialog" style="max-width:440px;"></div></div>
+    <div class="comm-context-menu hidden" id="commContextMenu"></div>
+    <div class="toast-host" id="toastHost"></div>
+    <script src="https://www.youtube.com/iframe_api" async></script>
+    <script src="/js/webgl-textures-v21.js?v=27"></script>
+    <script type="module">
+        window.__zaynoraThreePromise = import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js')
+            .then((mod) => { window.THREE = mod; return mod; })
+            .catch(() => null);
+    </script>
+    <script src="/js/cosmetic-catalog.js?v=43"></script>
+    <script src="/js/webgl-profil-efekti.js?v=43"></script>
+    <script src="/js/webgl-engine-v21.js?v=36"></script>
+    <script src="/js/card-effects-v18.js?v=36"></script>
+    <script src="/js/profile-decorations.js?v=43"></script>
+    <script src="/js/m3-ui.js?v=27"></script>
+    <script src="/js/image-cropper-v23.js?v=27"></script>
+    <script src="/js/embeds-composer-v23.js?v=40"></script>
+    <script src="/js/reactions-lightbox-v25.js?v=27"></script>
+    <script src="/js/reply-edit-v27.js?v=27"></script>
+    <script src="/js/rich-chat-v19.js?v=35"></script>
+    <script src="/js/voice-volumes-v37.js?v=40"></script>
+    <script src="/js/stickers-v37.js?v=38"></script>
+    <script src="/js/dm-calls-v20.js?v=38"></script>
+    <script src="/js/landing-ux.js?v=43"></script>
+    <script src="/js/settings-voice.js?v=40"></script>
+    <script src="/js/embeds-mentions.js?v=40"></script>
+    <script src="/js/emoji-ac-v34.js?v=35"></script>
+    <script src="/js/slash-modals.js?v=36"></script>
+    <script src="/js/player.js?v=36"></script>
+    <script src="/js/listen-sync.js?v=35"></script>
+    <script src="/js/voice-bot-audio.js?v=38"></script>
+    <script src="/js/rtc-voice.js?v=40"></script>
+    <script src="/js/server-folders.js?v=27"></script>
+    <script src="/js/user-boosts.js?v=36"></script>
+    <script src="/js/premium-store-v36.js?v=38"></script>
+    <script src="/js/profile-popover-v36.js?v=43"></script>
+    <script src="/js/community-extras.js?v=40"></script>
+    <script src="/js/community-admin.js?v=40"></script>
+    <script src="/js/comm-perms-modal-v21.js?v=40"></script>
+    <script src="/js/community-roles-dnd.js?v=40"></script>
+    <script src="/js/playlists.js?v=27"></script>
+    <script src="/js/communities.js?v=40"></script>
+    <script src="/js/rooms.js?v=27"></script>
+    <script src="/js/dm-social.js?v=40"></script>
+    <script src="/js/profile-store.js?v=43"></script>
+    <script src="/js/bots-discover.js?v=27"></script>
+    <script src="/js/app.js?v=43"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>

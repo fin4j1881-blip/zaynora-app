@@ -1,0 +1,266 @@
+/* ============================================================
+   ZAYNORA v20 Polish Styles:
+   - Transparent PNG Home Logo (No Box Background)
+   - Soft Left-Fading Nameplates (Avatar/Name/Status Always Crisp)
+   - Compact Scrollable Bot Slash Commands Popup
+   - Smooth Animated Category Collapse
+   - Full-Screen Discord-Style Community & Platform Settings Modals (+ Mobile Fix)
+   - Guest-Hidden DM Sidebar Section
+   - Private 1-on-1 DM Voice & Screen Call Stage + Incoming Ring
+   - Profile Modal Tabs (Hakkında / Ortak Topluluklar)
+   ============================================================ */
+
+/* 1. TRANSPARENT PNG HOME RAIL LOGO */
+.rail-home-btn.has-brand-logo {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px !important;
+}
+.rail-home-btn.has-brand-logo:hover {
+    background: rgba(124, 155, 255, .10) !important;
+}
+.rail-home-btn.has-brand-logo img {
+    object-fit: contain !important;
+    filter: drop-shadow(0 2px 10px rgba(139, 92, 246, .45));
+}
+
+/* 2. SOFT LEFT-FADING NAMEPLATES (CRISP TEXT ON LEFT, VIBRANT RIGHT) */
+.has-nameplate .zaynora-np-bg {
+    opacity: 0.72 !important;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .06) 0%, rgba(0, 0, 0, .26) 40%, rgba(0, 0, 0, .78) 82%, rgba(0, 0, 0, .92) 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, .06) 0%, rgba(0, 0, 0, .26) 40%, rgba(0, 0, 0, .78) 82%, rgba(0, 0, 0, .92) 100%);
+}
+.has-nameplate::before {
+    content: "";
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(13, 16, 26, .62) 0%, rgba(13, 16, 26, .28) 48%, rgba(13, 16, 26, .04) 100%);
+}
+.has-nameplate > *:not(.zaynora-np-bg) { position: relative; z-index: 2; }
+
+/* 3. COMPACT SCROLLABLE BOT SLASH COMMANDS POPUP */
+.mention-ac-pop.slash-ac-pop {
+    max-height: 268px !important;
+    overflow-y: auto !important;
+    padding: 5px !important;
+    border-radius: 13px !important;
+}
+.slash-ac-pop .mac-head {
+    font-size: 10px !important;
+    padding: 5px 8px 4px !important;
+}
+.slash-ac-pop .mac-item {
+    padding: 6px 8px !important;
+    gap: 8px !important;
+    border-radius: 9px !important;
+}
+.slash-ac-pop .slash-bot-av {
+    width: 22px !important; height: 22px !important; font-size: 10.5px !important;
+}
+.slash-ac-pop .slash-cmd-name { font-size: 12.2px; font-weight: 700; }
+.slash-ac-pop .slash-cmd-bot { font-size: 10.5px; color: var(--md-on-surface-variant); }
+.slash-ac-pop .slash-cmd-desc {
+    font-size: 11px; color: var(--md-on-surface-variant);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+}
+
+/* 4. SMOOTH ANIMATED CATEGORY COLLAPSE */
+.comm-cat-head { cursor: pointer; user-select: none; }
+.comm-cat-chevron { transition: transform .2s cubic-bezier(.4, 0, .2, 1); }
+.comm-cat-group.is-collapsed .comm-cat-chevron { transform: rotate(-90deg); }
+.comm-cat-items-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease;
+}
+.comm-cat-items-wrap > .comm-cat-items {
+    overflow: hidden;
+    display: block !important;
+}
+.comm-cat-group.is-collapsed .comm-cat-items-wrap {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+/* 5. FULL-SCREEN DISCORD-STYLE COMMUNITY & PLATFORM SETTINGS MODALS */
+#communitySettingsModal, #platformSettingsModal {
+    padding: 0 !important;
+}
+.m3-modal-dialog.comm-settings-dialog,
+.m3-modal-dialog.ps-modal-dialog {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+.m3-modal-dialog.comm-settings-dialog .cs-layout {
+    grid-template-columns: 248px minmax(0, 1fr) !important;
+    height: 100% !important;
+}
+.m3-modal-dialog.comm-settings-dialog .cs-left-nav {
+    padding: 24px 14px !important;
+    background: var(--md-surface-container-low);
+}
+.m3-modal-dialog.comm-settings-dialog .cs-right-pane {
+    padding: 28px 36px 48px !important;
+    overflow-y: auto !important;
+}
+.m3-modal-dialog.comm-settings-dialog .cs-roles-split {
+    grid-template-columns: 230px minmax(0, 1fr) !important;
+    gap: 24px !important;
+    align-items: start;
+}
+.cs-role-editor .cs-perms-list {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: none !important; overflow: visible !important;
+}
+
+.m3-modal-dialog.ps-modal-dialog {
+    display: grid !important;
+    grid-template-columns: 248px minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+}
+.m3-modal-dialog.ps-modal-dialog .ps-sidebar {
+    padding: 24px 14px;
+    overflow-y: auto;
+}
+.m3-modal-dialog.ps-modal-dialog .ps-main {
+    min-width: 0; overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column;
+}
+.m3-modal-dialog.ps-modal-dialog .ps-body {
+    max-width: 820px; width: 100%; box-sizing: border-box;
+    padding: 22px 32px 48px !important;
+}
+
+/* MOBILE RESPONSIVENESS FOR FULL-SCREEN SETTINGS MODALS */
+@media (max-width: 820px) {
+    .m3-modal-dialog.comm-settings-dialog .cs-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto minmax(0, 1fr) !important;
+    }
+    .m3-modal-dialog.comm-settings-dialog .cs-left-nav {
+        padding: 10px 12px !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        height: auto !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--md-outline-variant);
+    }
+    .m3-modal-dialog.comm-settings-dialog .cs-right-pane {
+        padding: 16px 14px 36px !important;
+    }
+    .m3-modal-dialog.comm-settings-dialog .cs-roles-split {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+    .m3-modal-dialog.ps-modal-dialog {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto minmax(0, 1fr) !important;
+    }
+    .m3-modal-dialog.ps-modal-dialog .ps-sidebar {
+        padding: 10px 12px !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--md-outline-variant);
+        min-width: 0; max-width: 100vw; overflow: hidden;
+    }
+    .m3-modal-dialog.ps-modal-dialog .ps-nav-list {
+        display: flex !important; flex-direction: row !important;
+        overflow-x: auto !important; gap: 6px; padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .m3-modal-dialog.ps-modal-dialog .ps-head { padding: 14px 16px !important; }
+    .m3-modal-dialog.ps-modal-dialog .ps-body { padding: 14px 14px 36px !important; max-width: 100vw !important; }
+    .ps-body .boost-inv-row, .ps-body .boost-inv-banner, .ps-body .ps-card-row {
+        flex-wrap: wrap !important; gap: 10px !important;
+    }
+    .ps-body .boost-inv-row > button, .ps-body .boost-inv-row .boost-inv-actions {
+        width: 100%; justify-content: flex-end;
+    }
+}
+
+/* 6. GUEST MODE: HIDE DIRECT MESSAGES SECTION IN SIDEBAR */
+body.is-guest-mode #ctxHomeDmSection,
+body.is-guest-mode .ctx-dm-divider {
+    display: none !important;
+}
+
+/* 7. SYSTEM MESSAGE DELETE BUTTON ON HOVER */
+.comm-system-msg { position: relative; }
+.comm-system-msg .sys-del-btn { opacity: 0; transition: opacity .12s; }
+.comm-system-msg:hover .sys-del-btn { opacity: 1; }
+
+/* 8. PRIVATE 1-ON-1 DM CALL STAGE & INCOMING RING OVERLAY */
+.dm-call-stage {
+    background: linear-gradient(180deg, rgba(22, 26, 44, .96), rgba(14, 17, 28, .96));
+    border-bottom: 1px solid var(--md-outline-variant);
+    padding: 12px 18px 14px;
+    display: flex; flex-direction: column; gap: 12px;
+}
+.dm-call-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dm-call-controls { display: flex; align-items: center; gap: 6px; }
+.dm-call-tiles { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding: 6px 0; }
+.dm-call-tile {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 18px; border-radius: 16px; min-width: 126px;
+    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08);
+}
+.dm-call-tile-name { font-size: 13px; font-weight: 700; }
+.dm-call-tile-icons { display: flex; align-items: center; gap: 6px; }
+.dm-call-tile-icons .ms-icon { font-size: 16px; }
+.dm-call-screen-wrap {
+    position: relative; width: 100%; max-height: 360px; border-radius: 14px; overflow: hidden;
+    background: #000; border: 1px solid rgba(255, 255, 255, .12);
+}
+.dm-call-screen-wrap video { width: 100%; max-height: 360px; object-fit: contain; display: block; }
+.dm-call-fs { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, .65) !important; color: #fff !important; }
+
+.dm-call-ring-overlay {
+    position: fixed; top: 18px; right: 18px; z-index: 9999;
+    animation: slideInRing .22s ease;
+}
+@keyframes slideInRing { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.dm-call-ring-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: 18px; min-width: 290px; max-width: 360px;
+    background: rgba(18, 22, 36, .96); backdrop-filter: blur(16px);
+    border: 1px solid rgba(124, 155, 255, .38); box-shadow: 0 18px 46px rgba(0, 0, 0, .55);
+}
+.dm-call-ring-av { animation: pulseRingAv 1.3s ease-in-out infinite; border-radius: 50%; }
+@keyframes pulseRingAv { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .45); } 50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+.dm-ring-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; color: #fff;
+}
+.dm-ring-btn.is-accept { background: #22c55e; }
+.dm-ring-btn.is-decline { background: #ef4444; }
+
+/* 9. PROFILE MODAL TABS (HAKKINDA / ORTAK TOPLULUKLAR) & BOT ACTIVITY */
+.pm-tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--md-outline-variant);
+    margin: 12px 0 12px;
+}
+.pm-tab-btn {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 700; color: var(--md-on-surface-variant);
+    cursor: pointer; transition: .14s;
+}
+.pm-tab-btn.active { color: var(--md-primary); border-bottom-color: var(--md-primary); }
+.pm-mutual-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.pm-mutual-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px;
+    background: var(--md-surface-container); border: 1px solid var(--md-outline-variant);
+    cursor: pointer; transition: .12s;
+}
+.pm-mutual-row:hover { border-color: var(--md-primary); background: var(--md-surface-container-high); }
+.pm-bot-activity {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 11px; margin: 8px 0 10px;
+    background: rgba(130, 201, 180, .10); border: 1px solid rgba(130, 201, 180, .28);
+    font-size: 12.5px; color: #82C9B4; font-weight: 600;
+}
+.cs-inline-emoji { width: 17px; height: 17px; object-fit: contain; vertical-align: -3px; margin: 0 1px; }

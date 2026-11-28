@@ -1,0 +1,9 @@
+{
+  "mode": "spritesheet",
+  "cols": 6,
+  "rows": 5,
+  "frameCount": 30,
+  "frameWidth": 450,
+  "frameHeight": 600,
+  "fps": 14
+}

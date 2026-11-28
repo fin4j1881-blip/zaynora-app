@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAYNORA — OAuth2 Yetkilendirme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css?v=15">
+    <style>
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 20% 20%, rgba(124,155,255,.16), transparent 45%), #0c0e14; padding: 20px; }
+        .oauth-card { width: min(460px, 100%); background: #141824; border: 1px solid rgba(255,255,255,.09); border-radius: 22px; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,.55); animation: oauthPop .28s cubic-bezier(.22,1,.36,1); }
+        @keyframes oauthPop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+        .oauth-pair { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 18px; }
+        .oauth-av { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff; overflow: hidden; border: 2px solid rgba(255,255,255,.12); }
+        .oauth-av img { width: 100%; height: 100%; object-fit: cover; }
+        .oauth-link-icon { color: #7C9BFF; font-size: 28px; }
+        .oauth-title { text-align: center; font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+        .oauth-sub { text-align: center; color: #94A3B8; font-size: 13.5px; margin: 0 0 20px; }
+        .oauth-scopes { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .oauth-scope-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #E2E8F0; }
+        .oauth-scope-item .ms-icon { color: #22C55E; font-size: 20px; }
+        .oauth-redir { font-size: 12px; color: #64748B; text-align: center; margin-bottom: 18px; word-break: break-all; }
+        .oauth-actions { display: flex; gap: 10px; justify-content: flex-end; }
+        .oauth-err { color: #F87171; text-align: center; font-size: 13.5px; padding: 12px; background: rgba(239,68,68,.1); border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="oauth-card" id="oauthCard">
+        <div style="text-align:center;color:#94A3B8;padding:24px;">Uygulama bilgileri yükleniyor...</div>
+    </div>
+    <script>
+        (async function () {
+            const p = new URLSearchParams(location.search);
+            const clientId = p.get('client_id') || '';
+            const redirectUri = p.get('redirect_uri') || '';
+            const scope = p.get('scope') || 'identify';
+            const state = p.get('state') || '';
+            const card = document.getElementById('oauthCard');
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const tok = localStorage.getItem('zaynora_token') || '';
+            const headers = tok ? { Authorization: 'Bearer ' + tok } : {};
+
+            try {
+                const res = await fetch(`/api/oauth2/info?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scope)}`, { headers, credentials: 'same-origin' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Yetkilendirme bilgisi alınamadı.');
+
+                const app = data.app;
+                const user = data.user;
+                const scopeDesc = {
+                    identify: 'Kullanıcı adın, profil fotoğrafın, rozetlerin ve biyografine erişim',
+                    email: 'Kayıtlı e-posta adresine erişim',
+                };
+                const appAv = app.avatar_url
+                    ? `<img src="${esc(app.avatar_url)}" alt="">`
+                    : esc((app.display_name || 'B')[0].toUpperCase());
+
+                if (!user) {
+                    card.innerHTML = `
+                        <h2 class="oauth-title">${esc(app.display_name)} erişim istiyor</h2>
+                        <p class="oauth-sub">Devam etmek için önce ZAYNORA hesabına giriş yapmalısın.</p>
+                        <div class="oauth-actions" style="justify-content:center;">
+                            <a class="m3-btn m3-btn-filled" href="/">ZAYNORA'ya Giriş Yap</a>
+                        </div>`;
+                    return;
+                }
+
+                card.innerHTML = `
+                    <div class="oauth-pair">
+                        <div class="oauth-av" style="background:${esc(app.avatar_color || '#5B76E8')};">${appAv}</div>
+                        <span class="ms-icon oauth-link-icon">sync_alt</span>
+                        <div class="oauth-av" style="background:${esc(user.avatar_color || '#3B9C88')};">${user.avatar_url ? `<img src="${esc(user.avatar_url)}" alt="">` : esc((user.display_name || 'U')[0].toUpperCase())}</div>
+                    </div>
+                    <h2 class="oauth-title">${esc(app.display_name)}</h2>
+                    <p class="oauth-sub"><strong>@${esc(user.username)}</strong> hesabına erişmek istiyor</p>
+                    <div class="oauth-scopes">
+                        ${(data.scopes || ['identify']).map((sc) => `
+                            <div class="oauth-scope-item"><span class="ms-icon">check_circle</span><span>${esc(scopeDesc[sc] || sc)}</span></div>`).join('')}
+                    </div>
+                    <div class="oauth-redir">Onayladıktan sonra şuraya yönlendirileceksin:<br><strong>${esc(data.redirect_uri)}</strong></div>
+                    <div class="oauth-actions">
+                        <button class="m3-btn m3-btn-text" onclick="location.href='/'">İptal</button>
+                        <button class="m3-btn m3-btn-filled" id="oauthApproveBtn">Yetkilendir</button>
+                    </div>`;
+
+                document.getElementById('oauthApproveBtn').addEventListener('click', async (ev) => {
+                    const btn = ev.currentTarget;
+                    btn.disabled = true;
+                    btn.textContent = 'Yönlendiriliyor...';
+                    try {
+                        const r = await fetch('/api/oauth2/authorize', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            headers: { 'Content-Type': 'application/json', ...headers },
+                            body: JSON.stringify({ client_id: clientId, redirect_uri: redirectUri, scope, state })
+                        });
+                        const out = await r.json();
+                        if (!r.ok) throw new Error(out.error || 'Yetkilendirme başarısız.');
+                        location.href = out.redirect_url;
+                    } catch (e) {
+                        btn.disabled = false;
+                        btn.textContent = 'Yetkilendir';
+                        alert(e.message);
+                    }
+                });
+            } catch (err) {
+                card.innerHTML = `<div class="oauth-err">${esc(err.message)}</div><div style="text-align:center;margin-top:16px;"><a class="m3-btn m3-btn-tonal" href="/">Ana Sayfaya Dön</a></div>`;
+            }
+        })();
+    </script>
+</body>
+</html>

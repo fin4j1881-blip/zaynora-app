@@ -1,0 +1,23 @@
+# Yalnızca Linux sunucu: TURN relay'in rastgele UDP portlarına dışarıdan
+# erişilebilmesi için API'yi host ağında çalıştırır.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.host.yml up -d --build
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:${ZAYNORA_DB_HOST_PORT:-3307}:3306"
+
+  app:
+    network_mode: host
+    ports: !reset []
+    environment:
+      ZAYNORA_DSN: zaynora:${DB_PASSWORD}@tcp(127.0.0.1:${ZAYNORA_DB_HOST_PORT:-3307})/dinle_platform?parseTime=true&charset=utf8mb4&loc=Local
+      ZAYNORA_PORT: ${ZAYNORA_HTTP_BIND:-127.0.0.1}:${ZAYNORA_HTTP_PORT:-8090}
+      ZAYNORA_PUBLIC_IP: ${ZAYNORA_PUBLIC_IP:?host modunda ZAYNORA_PUBLIC_IP zorunlu}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${ZAYNORA_HTTP_PORT:-8090}/api/ping', timeout=4)"

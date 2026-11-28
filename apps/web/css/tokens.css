@@ -1,0 +1,183 @@
+/* ============================================================
+   ZAYNORA Material Design 3 Tonal Tokens & Typography
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Surface Tonal Ladder (Warm Obsidian Slate — Zero Neon) */
+    --md-surface-dim: #0B0D12;
+    --md-surface: #0E1015;
+    --md-surface-container-low: #151821;
+    --md-surface-container: #1B1F2B;
+    --md-surface-container-high: #222736;
+    --md-surface-container-highest: #2A3042;
+
+    /* Text & Outlines */
+    --md-on-surface: #EEF1F7;
+    --md-on-surface-variant: #9AA3B8;
+    --md-outline: rgba(255, 255, 255, 0.14);
+    --md-outline-variant: rgba(255, 255, 255, 0.08);
+
+    /* Primary & Secondary Tonal Accents */
+    --md-primary: #7C9BFF;
+    --md-on-primary: #0D1633;
+    --md-primary-container: #24325B;
+    --md-on-primary-container: #DCE5FF;
+
+    --md-secondary: #82C9B4;
+    --md-on-secondary: #0B2820;
+    --md-secondary-container: #1D3E35;
+    --md-on-secondary-container: #C5F2E4;
+
+    /* Semantic Status & Notification */
+    --md-online: #22C55E;
+    --md-dnd: #EF4444;
+    --md-offline: #64748B;
+    --md-crimson: #E53935;
+    --md-crimson-text: #FFFFFF;
+    --md-warning: #F5B971;
+
+    /* Shadows */
+    --md-shadow-1: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --md-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --md-shadow-3: 0 20px 52px rgba(0, 0, 0, 0.56);
+    --md-scrim: rgba(7, 9, 14, 0.68);
+    --md-ripple: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --md-surface-dim: #E9ECF3;
+    --md-surface: #F5F6FA;
+    --md-surface-container-low: #FFFFFF;
+    --md-surface-container: #F0F2F8;
+    --md-surface-container-high: #E5E9F2;
+    --md-surface-container-highest: #DAE0EC;
+
+    --md-on-surface: #141720;
+    --md-on-surface-variant: #566076;
+    --md-outline: rgba(20, 23, 32, 0.16);
+    --md-outline-variant: rgba(20, 23, 32, 0.09);
+
+    --md-primary: #3959CC;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #DEE6FF;
+    --md-on-primary-container: #14266B;
+
+    --md-secondary: #1F7A63;
+    --md-on-secondary: #FFFFFF;
+    --md-secondary-container: #D0F2E6;
+    --md-on-secondary-container: #0C3B2F;
+
+    --md-online: #16A34A;
+    --md-dnd: #DC2626;
+    --md-offline: #64748B;
+    --md-crimson: #DC2626;
+    --md-crimson-text: #FFFFFF;
+    --md-warning: #D97706;
+
+    --md-shadow-1: 0 2px 8px rgba(17, 24, 39, 0.06);
+    --md-shadow-2: 0 10px 26px rgba(17, 24, 39, 0.10);
+    --md-shadow-3: 0 22px 54px rgba(17, 24, 39, 0.18);
+    --md-scrim: rgba(15, 19, 30, 0.42);
+    --md-ripple: rgba(20, 23, 32, 0.10);
+}
+
+:root {
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --radius-full: 9999px;
+
+    --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s var(--ease-standard), color 0.25s var(--ease-standard);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand-name {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-icon {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    user-select: none;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    transition: font-variation-settings 0.2s var(--ease-standard);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--md-outline);
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--md-on-surface-variant);
+}

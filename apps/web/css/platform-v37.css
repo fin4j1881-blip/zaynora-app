@@ -1,0 +1,1544 @@
+/* ============================================================
+   ZAYNORA v37 Styles:
+   - Light Theme Bot Embed Readability Fix
+   - Clean Single-Layer Discord-Style Profile Popover + Animated Badge Tooltips
+   - Uniform Dark Discord-Style GUILD TAG Pill & Searchable Dropdown
+   - Minimal ZAYNORA Premium Lock Pill & Custom Card Background Swatches
+   - Compact Non-Wrapping #voiceStatusBar + Live #voicePingPopover
+   - Green Live Voice Channel Timers + Golden Crown Owner Icon
+   - Persistent Per-User (0-200%) & Stream (0-100%) Volume Sliders
+   - Discord-Style Emoji & Sticker Management Tables + Sticker Picker
+   - Sleek Thin Cross-Browser Scrollbar on #contextSidebarBody
+   - Mobile Fixes (Nameplate Rows, /dm List, Servers Nav Drawer)
+   ============================================================ */
+
+/* 1. LIGHT THEME BOT EMBEDS READABILITY FIX */
+[data-theme="light"] .zaynora-embed-card {
+    background: #f8fafc !important;
+    border-color: rgba(15, 23, 42, .13) !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .06);
+}
+
+[data-theme="light"] .se-title,
+[data-theme="light"] .se-field-name {
+    color: #0f172a !important;
+}
+
+[data-theme="light"] a.se-title {
+    color: #2563eb !important;
+}
+
+[data-theme="light"] .se-desc {
+    color: #334155 !important;
+}
+
+[data-theme="light"] .se-author,
+[data-theme="light"] .se-field-val,
+[data-theme="light"] .se-footer {
+    color: #475569 !important;
+}
+
+[data-theme="light"] .se-footer {
+    border-top-color: rgba(15, 23, 42, .08) !important;
+}
+
+[data-theme="light"] .zaynora-embed-card code,
+[data-theme="light"] .chat-md-code {
+    background: rgba(15, 23, 42, .07) !important;
+    color: #1e293b !important;
+    border-color: rgba(15, 23, 42, .12) !important;
+}
+
+[data-theme="light"] .bot-comp-btn.is-secondary,
+[data-theme="light"] .bot-comp-btn.is-link,
+[data-theme="light"] .se-inline-btn {
+    background: rgba(15, 23, 42, .06) !important;
+    color: #0f172a !important;
+    border-color: rgba(15, 23, 42, .14) !important;
+}
+
+/* 2. GOLDEN CROWN ICON FOR COMMUNITY OWNER IN RIGHT SIDEBAR */
+.comm-owner-crown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #f5b942;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 4px rgba(245, 185, 66, .35));
+}
+
+.comm-owner-crown .ms-icon {
+    font-size: 15px;
+    font-variation-settings: 'FILL' 1, 'wght' 600;
+}
+
+/* 3. GREEN LIVE VOICE CHANNEL TIMER IN LEFT CHANNELS SIDEBAR */
+.comm-voice-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(34, 197, 94, .14);
+    border: 1px solid rgba(34, 197, 94, .32);
+    color: #22c55e;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .comm-voice-timer {
+    background: rgba(22, 163, 74, .12);
+    color: #15803d;
+}
+
+/* 4. UNIFORM DARK DISCORD-STYLE GUILD TAG PILL */
+.zaynora-guild-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 1px 6px !important;
+    border-radius: 5px !important;
+    background: rgba(255, 255, 255, .07) !important;
+    border: 1px solid rgba(255, 255, 255, .16) !important;
+    color: #f1f5f9 !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: .04em !important;
+    line-height: 1.45 !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.zaynora-guild-tag:hover {
+    background: rgba(255, 255, 255, .13) !important;
+    border-color: rgba(255, 255, 255, .28) !important;
+    transform: translateY(-1px);
+}
+
+.zaynora-guild-tag .ms-icon {
+    font-size: 12px !important;
+    color: #93c5fd !important;
+}
+
+.zaynora-guild-tag .gt-icon-img {
+    width: 13px !important;
+    height: 13px !important;
+    object-fit: contain !important;
+    border-radius: 2px;
+}
+
+[data-theme="light"] .zaynora-guild-tag {
+    background: #1e2433 !important;
+    border-color: rgba(15, 23, 42, .22) !important;
+    color: #f8fafc !important;
+}
+
+/* 5. SINGLE-LAYER DISCORD-STYLE PROFILE POPOVER + ANIMATED BADGE TOOLTIPS */
+.s36-profile-popover {
+    width: 336px !important;
+    max-width: calc(100vw - 24px);
+    animation: s37PopIn .16s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes s37PopIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(.975);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.s37-discord-card {
+    position: relative;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #11131a;
+    border: 1px solid rgba(255, 255, 255, .11);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, .62);
+}
+
+[data-theme="light"] .s37-discord-card:not(.has-custom-bg) {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, .12);
+    box-shadow: 0 18px 46px rgba(15, 23, 42, .18);
+}
+
+.s37-discord-card.has-custom-bg,
+.profile-dialog.has-custom-card-bg {
+    color: #f1f5f9;
+}
+
+.s37-discord-card.has-custom-bg .s37-pop-handle-line,
+.s37-discord-card.has-custom-bg .s37-pop-bio,
+.s37-discord-card.has-custom-bg .s36-pop-sec-lbl {
+    color: rgba(241, 245, 249, .78);
+}
+
+.s37-unified-body {
+    position: relative;
+    z-index: 2;
+    padding: 0 16px 14px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.s37-discord-card .s36-pop-banner {
+    height: 102px !important;
+    position: relative;
+}
+
+.s37-discord-card .s36-pop-av-row {
+    margin-top: -44px !important;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.s37-discord-card .s36-pop-av-btn {
+    border: 5px solid #11131a;
+    border-radius: 50%;
+    padding: 0;
+    background: #11131a;
+    cursor: pointer;
+    line-height: 0;
+    transition: transform .16s ease;
+}
+
+.s37-discord-card.has-custom-bg .s36-pop-av-btn {
+    border-color: rgba(12, 14, 22, .65);
+    background: transparent;
+}
+
+[data-theme="light"] .s37-discord-card:not(.has-custom-bg) .s36-pop-av-btn {
+    border-color: #ffffff;
+    background: #ffffff;
+}
+
+.s37-discord-card .s36-pop-av-btn:hover {
+    transform: scale(1.03);
+}
+
+.s37-discord-card .s36-pop-ident {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.s37-discord-card .s36-pop-name-btn {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-align: left;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.s37-pop-handle-line {
+    font-size: 13px;
+    color: var(--md-on-surface-variant);
+    margin-top: -4px;
+}
+
+.s37-pop-badges-tray {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .09);
+}
+
+[data-theme="light"] .s37-discord-card:not(.has-custom-bg) .s37-pop-badges-tray {
+    background: rgba(15, 23, 42, .05);
+    border-color: rgba(15, 23, 42, .09);
+}
+
+.s37-pop-status-line {
+    font-size: 13px;
+    line-height: 1.4;
+    color: inherit;
+    opacity: .92;
+}
+
+.s37-pop-bio {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--md-on-surface-variant);
+    white-space: pre-line;
+}
+
+.s37-roles-box {
+    margin-top: 4px;
+    padding: 10px 11px;
+    border-radius: 11px;
+    background: rgba(0, 0, 0, .24);
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+[data-theme="light"] .s37-discord-card:not(.has-custom-bg) .s37-roles-box {
+    background: rgba(15, 23, 42, .04);
+    border-color: rgba(15, 23, 42, .09);
+}
+
+.s37-pop-foot-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.s37-pop-foot-row .s36-pop-dm-form {
+    flex: 1;
+    margin: 0 !important;
+    background: rgba(0, 0, 0, .26);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 10px;
+    padding: 3px 6px 3px 10px;
+}
+
+[data-theme="light"] .s37-discord-card:not(.has-custom-bg) .s37-pop-foot-row .s36-pop-dm-form {
+    background: rgba(15, 23, 42, .05);
+    border-color: rgba(15, 23, 42, .12);
+}
+
+.s37-pop-full-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .11);
+    background: rgba(0, 0, 0, .24);
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.s37-pop-full-ico:hover {
+    background: rgba(124, 155, 255, .18);
+    border-color: rgba(124, 155, 255, .42);
+}
+
+.s37-pop-full-ico .ms-icon {
+    font-size: 19px;
+}
+
+/* Animated Badge Tooltips & Pointer Cursor */
+.zaynora-badge-chip {
+    cursor: pointer !important;
+    transition: transform .16s cubic-bezier(.22, 1, .36, 1), filter .16s ease !important;
+}
+
+.zaynora-badge-chip:hover {
+    transform: translateY(-2px) scale(1.1) !important;
+    filter: brightness(1.12);
+}
+
+.zaynora-badge-tooltip {
+    z-index: 99999 !important;
+    opacity: 0;
+    transform: translateY(5px) scale(.96);
+    transition: opacity .15s ease, transform .16s cubic-bezier(.22, 1, .36, 1) !important;
+    pointer-events: none;
+}
+
+.zaynora-badge-tooltip.is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+/* 6. MINIMAL ZAYNORA PREMIUM LOCK PILL & CARD BG SWATCH */
+.ep-prem-lock-overlay {
+    background: rgba(11, 14, 24, .54) !important;
+    backdrop-filter: blur(2.5px) !important;
+}
+
+button.ep-prem-lock-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 6px 13px !important;
+    border-radius: 999px !important;
+    background: rgba(17, 21, 34, .92) !important;
+    border: 1px solid rgba(255, 255, 255, .16) !important;
+    color: #e2e8f0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .38) !important;
+    transition: background .16s ease, border-color .16s ease, transform .14s ease;
+}
+
+button.ep-prem-lock-pill:hover {
+    background: rgba(30, 36, 56, .98) !important;
+    border-color: rgba(168, 85, 247, .55) !important;
+    transform: translateY(-1px);
+}
+
+button.ep-prem-lock-pill .ms-icon {
+    font-size: 15px !important;
+    color: #c084fc !important;
+}
+
+button.ep-prem-lock-pill .ep-prem-arrow {
+    font-size: 14px !important;
+    opacity: .75;
+    color: #cbd5e1 !important;
+}
+
+.cbg-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, .25);
+    vertical-align: -2px;
+    margin-right: 5px;
+}
+
+/* 7. COMPACT SEARCHABLE GUILD TAG DROPDOWN IN PROFILE EDITOR */
+.s37-gt-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.s37-gt-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--md-surface-container-high);
+    border: 1px solid var(--md-outline-variant);
+    color: var(--md-on-surface);
+    cursor: pointer;
+    font-size: 13px;
+    transition: border-color .15s ease;
+}
+
+.s37-gt-trigger:hover,
+.s37-gt-dropdown.is-open .s37-gt-trigger {
+    border-color: var(--md-primary);
+}
+
+.s37-gt-trig-val {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.s37-gt-chev {
+    font-size: 19px;
+    color: var(--md-on-surface-variant);
+    transition: transform .15s ease;
+}
+
+.s37-gt-dropdown.is-open .s37-gt-chev {
+    transform: rotate(180deg);
+}
+
+.s37-gt-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    z-index: 400;
+    background: var(--md-surface-container-highest);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 13px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .48);
+    overflow: hidden;
+}
+
+.s37-gt-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+}
+
+.s37-gt-search .ms-icon {
+    font-size: 17px;
+    color: var(--md-on-surface-variant);
+}
+
+.s37-gt-search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--md-on-surface);
+    font-size: 12.5px;
+    width: 100%;
+}
+
+.s37-gt-list {
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.s37-gt-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 9px;
+    border: 0;
+    background: transparent;
+    color: var(--md-on-surface);
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+}
+
+.s37-gt-opt:hover {
+    background: rgba(124, 155, 255, .1);
+}
+
+.s37-gt-opt.active {
+    background: rgba(124, 155, 255, .18);
+}
+
+.s37-gt-srv-img,
+.s37-gt-srv-init {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.s37-gt-srv-name {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.s37-gt-chk {
+    font-size: 17px;
+    color: var(--md-primary);
+}
+
+.s37-gt-empty {
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--md-on-surface-variant);
+}
+
+/* 8. NON-WRAPPING 2-ROW #voiceStatusBar + LIVE #voicePingPopover */
+.voice-status-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 9px 10px !important;
+}
+
+.voice-status-bar.hidden {
+    display: none !important;
+}
+
+.voice-sb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.voice-sb-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #22c55e;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.voice-status-bar .voice-ping-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+}
+
+.voice-status-bar .voice-ping-btn .ms-icon {
+    font-size: 14px !important;
+}
+
+.voice-sb-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.voice-sb-bottom .voice-sb-sub {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.voice-sb-bottom .voice-sb-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    flex-shrink: 0;
+}
+
+.voice-sb-bottom .voice-sb-actions .m3-icon-btn {
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+}
+
+.voice-sb-bottom .voice-sb-actions .m3-icon-btn .ms-icon {
+    font-size: 16px !important;
+}
+
+.vpp-live-badge {
+    margin-left: auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, .16);
+    color: #22c55e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+/* 9. CONTEXT MENU VOLUME SLIDERS (0-200% PEER / 0-100% STREAM) */
+.ctx-vol-box {
+    padding: 8px 10px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ctx-vol-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--md-on-surface-variant);
+}
+
+.ctx-vol-top strong {
+    color: var(--md-on-surface);
+    font-size: 11.5px;
+}
+
+.ctx-vol-slider {
+    width: 100%;
+    accent-color: var(--md-primary);
+    cursor: pointer;
+    height: 4px;
+}
+
+/* 10. DISCORD-STYLE EMOJI & STICKER TABLES + STICKER PICKER + CHAT STICKERS */
+.s37-asset-upload-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    margin-bottom: 14px;
+}
+
+.s37-asset-rules strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.s37-asset-rules ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    color: var(--md-on-surface-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.s37-asset-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.s37-asset-form .m3-input {
+    max-width: 210px;
+}
+
+.s37-tbl-section-head {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: var(--md-on-surface-variant);
+    margin: 4px 0 8px;
+}
+
+.s37-asset-table {
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--md-surface-container);
+}
+
+.s37-tbl-head,
+.s37-tbl-row {
+    display: grid;
+    grid-template-columns: 64px minmax(140px, 1.2fr) minmax(130px, 1fr) 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+}
+
+.s37-tbl-head {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    color: var(--md-on-surface-variant);
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: rgba(0, 0, 0, .14);
+}
+
+.s37-tbl-row {
+    border-bottom: 1px solid var(--md-outline-variant);
+    transition: background .12s ease;
+}
+
+.s37-tbl-row:last-child {
+    border-bottom: 0;
+}
+
+.s37-tbl-row:hover {
+    background: rgba(124, 155, 255, .05);
+}
+
+.s37-tbl-img-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.s37-tbl-emoji-img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.s37-tbl-sticker-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.s37-tbl-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+.s37-colon {
+    color: var(--md-on-surface-variant);
+    font-weight: 700;
+}
+
+.s37-inline-name-inp {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--md-on-surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background .12s ease, border-color .12s ease;
+}
+
+.s37-inline-name-inp:hover {
+    background: rgba(255, 255, 255, .05);
+    border-color: var(--md-outline-variant);
+}
+
+.s37-inline-name-inp:focus {
+    outline: 0;
+    background: var(--md-surface-container-highest);
+    border-color: var(--md-primary);
+}
+
+.s37-tbl-uploader {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--md-on-surface-variant);
+}
+
+.s37-tbl-uploader span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.s37-tbl-av {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.s37-tbl-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.s37-del-btn {
+    opacity: .65;
+}
+
+.s37-tbl-row:hover .s37-del-btn {
+    opacity: 1;
+    color: var(--md-dnd);
+}
+
+.s37-tbl-empty {
+    padding: 24px 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--md-on-surface-variant);
+}
+
+/* Sticker Picker Popover & Chat Stickers */
+.sticker-picker-popover {
+    position: fixed;
+    z-index: 8200;
+    width: min(410px, calc(100vw - 20px));
+    height: 390px;
+    display: flex;
+    border-radius: 16px;
+    background: var(--md-surface-container-high);
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, .52);
+    overflow: hidden;
+}
+
+.sk-picker-rail {
+    width: 50px;
+    flex-shrink: 0;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    overflow-y: auto;
+    background: var(--md-surface-container);
+    border-right: 1px solid var(--md-outline-variant);
+}
+
+.sk-srv-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, .06);
+    color: var(--md-on-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 0;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.sk-srv-btn.active {
+    border-color: var(--md-primary);
+}
+
+.sk-srv-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sk-picker-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sk-picker-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--md-outline-variant);
+}
+
+.sk-search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+}
+
+.sk-search-box .ms-icon {
+    font-size: 16px;
+    color: var(--md-on-surface-variant);
+}
+
+.sk-search-box input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--md-on-surface);
+    font-size: 12.5px;
+    width: 100%;
+}
+
+.sk-prem-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 8px 10px 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, .16), rgba(124, 155, 255, .14));
+    border: 1px solid rgba(168, 85, 247, .35);
+    font-size: 11.5px;
+}
+
+.sk-prem-banner .ms-icon {
+    color: #c084fc;
+    font-size: 20px;
+}
+
+.sk-prem-banner strong {
+    display: block;
+    font-size: 12px;
+}
+
+.sk-prem-banner span {
+    color: var(--md-on-surface-variant);
+    display: block;
+    line-height: 1.3;
+}
+
+.sk-picker-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+}
+
+.sk-picker-grid.is-locked .sk-grid-item {
+    opacity: .68;
+}
+
+.sk-grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, .03);
+    color: var(--md-on-surface);
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease, transform .12s ease;
+}
+
+.sk-grid-item:hover {
+    background: rgba(124, 155, 255, .12);
+    border-color: rgba(124, 155, 255, .3);
+    transform: translateY(-1px);
+}
+
+.sk-grid-item img {
+    width: 74px;
+    height: 74px;
+    object-fit: contain;
+}
+
+.sk-grid-item span {
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sk-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 12px;
+    color: var(--md-on-surface-variant);
+    font-size: 12.5px;
+}
+
+.sk-empty .ms-icon {
+    font-size: 34px;
+    opacity: .5;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.chat-sticker-wrap {
+    display: inline-block;
+    margin: 4px 0;
+    line-height: 0;
+}
+
+.chat-sticker-wrap img {
+    width: 152px;
+    height: 152px;
+    max-width: 48vw;
+    max-height: 152px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+/* 11. PLATFORM SETTINGS USER MINI CARD */
+.ps-user-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--md-outline-variant);
+}
+
+.ps-user-mini-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.ps-user-mini-copy strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ps-user-mini-copy span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 12. SLEEK THIN CROSS-BROWSER SCROLLBAR ON #contextSidebarBody */
+#contextSidebarBody {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, .26) transparent;
+}
+
+#contextSidebarBody::-webkit-scrollbar {
+    width: 5px;
+}
+
+#contextSidebarBody::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#contextSidebarBody::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .24);
+    border-radius: 999px;
+}
+
+#contextSidebarBody:hover::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, .44);
+}
+
+/* 13. MOBILE FIXES (NAMEPLATE OVERLAP, /dm CONVERSATIONS LIST, SERVERS RAIL DRAWER) */
+.comm-member-row {
+    flex-shrink: 0 !important;
+    min-height: 46px;
+}
+
+.comm-member-row.has-nameplate {
+    min-height: 48px !important;
+    flex-shrink: 0 !important;
+    overflow: hidden;
+}
+
+.dm-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.dm-mob-add-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.dm-mob-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease;
+}
+
+.dm-mob-row:hover {
+    background: var(--md-surface-container-high);
+    border-color: rgba(124, 155, 255, .36);
+}
+
+/* ==================== v38: PERM LOCKS, ROLE MENTIONS, DISCOVER POPOVER CARDS & MOBILE POLISH ==================== */
+.is-perm-locked,
+button.is-perm-locked,
+.voice-dock-btn.is-perm-locked,
+.voice-sb-actions .m3-icon-btn.is-perm-locked {
+    opacity: 0.34 !important;
+    filter: grayscale(0.55);
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+
+.comm-ch-row.is-voice-locked {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.comm-ch-row.is-voice-locked:hover {
+    background: transparent !important;
+}
+
+/* Role & Global Mention Red Notification Highlights (Discord-style) */
+.zaynora-mention.is-role {
+    background: color-mix(in srgb, var(--role-col, #ef4444) 22%, transparent);
+    color: var(--role-col, #fca5a5);
+    border: 1px solid color-mix(in srgb, var(--role-col, #ef4444) 36%, transparent);
+    font-weight: 700;
+}
+
+.zaynora-mention.is-role.is-role-alert,
+.zaynora-mention.is-global.is-me {
+    background: rgba(239, 68, 68, 0.24) !important;
+    color: #fecaca !important;
+    border: 1px solid rgba(239, 68, 68, 0.55) !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.22);
+}
+
+[data-theme="light"] .zaynora-mention.is-role.is-role-alert,
+[data-theme="light"] .zaynora-mention.is-global.is-me {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #b91c1c !important;
+    border-color: rgba(239, 68, 68, 0.42) !important;
+}
+
+.comm-msg-row.is-mentioned-me {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.04) 70%, transparent) !important;
+    border-left: 3px solid #ef4444 !important;
+}
+
+.mac-role-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* Discover Page Popover Cards Grid */
+#usersGrid.cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 306px), 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.s38-discover-pop-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    border-radius: 18px !important;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.s38-discover-pop-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+}
+
+.s38-discover-pop-card .s37-unified-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.s38-discover-pop-card .s38-disc-foot {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.s38-discover-pop-card .s38-disc-music {
+    cursor: pointer;
+}
+
+.s38-edit-self-btn {
+    justify-content: center;
+    height: 34px;
+    border-radius: 10px;
+}
+
+/* Right sidebar slight proportion boost */
+.comm-member-row {
+    padding: 6.5px 9px;
+    gap: 10.5px;
+}
+
+.comm-member-name {
+    font-size: 13.5px;
+}
+
+/* ==================== MOBILE APP-GRADE RESPONSIVE OVERHAUL (<= 860px & <= 640px) ==================== */
+.mob-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 9, 16, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 440;
+    transition: opacity 0.2s ease;
+}
+
+.mob-drawer-backdrop.hidden {
+    display: none !important;
+}
+
+@media (max-width: 860px) {
+    .nav-rail {
+        display: flex !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100dvh !important;
+        width: 64px !important;
+        z-index: 460 !important;
+        border-right: 1px solid var(--md-outline-variant);
+        transform: translateX(-100%);
+        transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+        pointer-events: none;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .context-sidebar {
+        position: fixed !important;
+        left: 64px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100dvh !important;
+        width: min(286px, calc(100vw - 64px)) !important;
+        max-width: calc(100vw - 64px) !important;
+        z-index: 455 !important;
+        transform: translateX(calc(-100% - 64px)) !important;
+        transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1) !important;
+        pointer-events: none;
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    body.mob-ctx-open .nav-rail {
+        transform: translateX(0) !important;
+        pointer-events: auto;
+    }
+
+    body.mob-ctx-open .context-sidebar {
+        transform: translateX(0) !important;
+        pointer-events: auto;
+    }
+
+    body.mob-ctx-open {
+        overflow: hidden;
+    }
+
+    .ctx-resizer {
+        display: none !important;
+    }
+
+    .mobile-bottom-nav {
+        height: calc(60px + env(safe-area-inset-bottom)) !important;
+        padding: 0 4px env(safe-area-inset-bottom) !important;
+        z-index: 420 !important;
+        backdrop-filter: blur(14px);
+    }
+
+    .mobile-bottom-nav .m3-nav-item {
+        font-size: 10px !important;
+        min-height: 48px;
+    }
+
+    .main-column {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding-bottom: calc(62px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.has-player .main-column {
+        padding-bottom: calc(124px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .player-dock {
+        bottom: calc(60px + env(safe-area-inset-bottom)) !important;
+        z-index: 415 !important;
+    }
+
+    .stage-viewport.fullbleed-view {
+        height: calc(100dvh - 60px - env(safe-area-inset-bottom)) !important;
+    }
+
+    body.has-player .stage-viewport.fullbleed-view {
+        height: calc(100dvh - 120px - env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Easy-to-navigate Mobile Settings & Community Settings */
+    .m3-modal-backdrop {
+        padding: 0 !important;
+        align-items: flex-end !important;
+    }
+
+    .m3-modal-dialog:not(.ps-modal-dialog):not(.comm-settings-dialog):not(.pm21-fullscreen) {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: 88dvh !important;
+        margin: 0 auto 10px !important;
+        border-radius: 20px !important;
+    }
+
+    .m3-modal-dialog.ps-modal-dialog .ps-sidebar-title,
+    .m3-modal-dialog.ps-modal-dialog .ps-nav-section {
+        display: none !important;
+    }
+
+    .m3-modal-dialog.ps-modal-dialog .ps-sidebar {
+        padding: 10px 10px 8px !important;
+        background: var(--md-surface-container-low) !important;
+    }
+
+    .m3-modal-dialog.ps-modal-dialog .ps-nav-item,
+    .m3-modal-dialog.comm-settings-dialog .cs-nav-btn {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        padding: 8px 13px !important;
+        border-radius: 999px !important;
+        font-size: 13px !important;
+        min-height: 38px;
+    }
+
+    .m3-modal-dialog.ps-modal-dialog .ps-head {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--md-surface);
+        border-bottom: 1px solid var(--md-outline-variant);
+    }
+
+    .m3-modal-dialog.ps-modal-dialog .setting-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+
+    .s37-tbl-head,
+    .s37-tbl-row {
+        grid-template-columns: 48px minmax(100px, 1fr) 36px;
+    }
+
+    .s37-tbl-head span:nth-child(3),
+    .s37-tbl-row .s37-tbl-uploader {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+
+    /* Context menu turns into a clean bottom sheet on phones (never stuck mid-screen!) */
+    .comm-context-menu:not(.hidden) {
+        position: fixed !important;
+        left: 10px !important;
+        right: 10px !important;
+        top: auto !important;
+        bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: 76dvh !important;
+        overflow-y: auto !important;
+        border-radius: 20px !important;
+        padding: 10px !important;
+        z-index: 950 !important;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .comm-context-menu .ctx-item {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    /* Profile popover clean full-width bottom sheet */
+    .s36-profile-popover.is-mobile-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        max-height: 88dvh !important;
+        overflow-y: auto !important;
+        border-radius: 22px 22px 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom);
+        z-index: 920 !important;
+    }
+
+    .s36-profile-popover.is-mobile-sheet .s36-pop-card {
+        border-radius: 22px 22px 0 0 !important;
+    }
+
+    /* Constrain floating chat popovers cleanly inside phone screen */
+    .emoji-picker-popover,
+    .comm-attach-popover,
+    .mention-ac-pop,
+    .slash-ac-pop,
+    .voice-ping-popover,
+    .s36-guild-popover {
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+    }
+
+    .emoji-picker-popover.is-two-pane {
+        height: min(380px, 60dvh) !important;
+    }
+
+    /* Voice stage controls wrap nicely on small phones */
+    .voice-control-dock {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+
+    .voice-dock-btn {
+        flex: 1 1 calc(50% - 6px) !important;
+        justify-content: center !important;
+        padding: 10px 10px !important;
+        font-size: 12.5px !important;
+    }
+
+    .comm-composer-wrap {
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+}

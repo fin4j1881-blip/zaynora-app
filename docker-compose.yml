@@ -1,0 +1,78 @@
+name: zaynora
+
+services:
+  db:
+    # MariaDB zorunlu: migrasyonlar "ADD COLUMN IF NOT EXISTS" kullanıyor (MySQL desteklemez).
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # API 160 bağlantıya kadar açabiliyor; varsayılan sınır 151.
+      - --max-connections=250
+    environment:
+      MARIADB_DATABASE: dinle_platform
+      MARIADB_USER: zaynora
+      MARIADB_PASSWORD: ${DB_PASSWORD:?.env dosyasinda DB_PASSWORD tanimlayin}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?.env dosyasinda DB_ROOT_PASSWORD tanimlayin}
+      TZ: ${TZ:-Europe/Istanbul}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: zaynora-app:local
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ZAYNORA_DSN: zaynora:${DB_PASSWORD}@tcp(db:3306)/dinle_platform?parseTime=true&charset=utf8mb4&loc=Local
+      ZAYNORA_PORT: ":8090"
+      ZAYNORA_ADMIN_PASSWORD: ${ZAYNORA_ADMIN_PASSWORD:?.env dosyasinda ZAYNORA_ADMIN_PASSWORD tanimlayin}
+      TZ: ${TZ:-Europe/Istanbul}
+
+      # STUN/TURN (sesli kanallar)
+      ZAYNORA_PUBLIC_IP: ${ZAYNORA_PUBLIC_IP:-}
+      ZAYNORA_TURN_PORT: ${ZAYNORA_TURN_PORT:-3478}
+      ZAYNORA_TURN_REALM: ${ZAYNORA_TURN_REALM:-}
+      ZAYNORA_TURN_SECRET: ${ZAYNORA_TURN_SECRET:-}
+      ZAYNORA_TURN_URLS: ${ZAYNORA_TURN_URLS:-}
+
+      # İsteğe bağlı entegrasyonlar
+      KLIPY_API_KEY: ${KLIPY_API_KEY:-}
+      ZAYNORA_SHOPIER_CHECKOUT_URL: ${ZAYNORA_SHOPIER_CHECKOUT_URL:-}
+      ZAYNORA_YT_PROXY: ${ZAYNORA_YT_PROXY:-}
+      ZAYNORA_YT_COOKIES: ${ZAYNORA_YT_COOKIES:-}
+      ZAYNORA_YT_PO_TOKEN: ${ZAYNORA_YT_PO_TOKEN:-}
+      ZAYNORA_YT_VISITOR_DATA: ${ZAYNORA_YT_VISITOR_DATA:-}
+      ZAYNORA_PO_TOKEN_URL: ${ZAYNORA_PO_TOKEN_URL:-}
+    ports:
+      - "${ZAYNORA_HTTP_BIND:-127.0.0.1}:${ZAYNORA_HTTP_PORT:-8090}:8090"
+      - "${ZAYNORA_TURN_PORT:-3478}:${ZAYNORA_TURN_PORT:-3478}/udp"
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/api/ping', timeout=4)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 3s
+
+volumes:
+  db-data:
+  uploads:

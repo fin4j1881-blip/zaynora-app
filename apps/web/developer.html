@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAYNORA — Geliştirici Portalı &amp; Bot API</title>
+    <link rel="icon" type="image/png" href="/img/zaynora-logo.png">
+    <meta property="og:image" content="/img/zaynora-banner.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/tokens.css?v=34">
+    <link rel="stylesheet" href="/css/developer.css?v=34">
+</head>
+
+<body>
+    <header class="dev-topbar">
+        <div class="dev-topbar-inner">
+            <div class="dev-brand-group">
+                <a class="dev-brand" href="/api">
+                    <div class="dev-brand-badge" style="padding:0;overflow:hidden;background:transparent;"><img
+                            src="/img/zaynora-logo.png" alt="ZAYNORA"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>
+                    <div class="dev-brand-copy">
+                        <strong>ZAYNORA <span class="dev-brand-accent">Developers</span></strong>
+                        <span>Bot API v2 · zaynora.js SDK &amp; Gateway</span>
+                    </div>
+                </a>
+
+                <nav class="dev-nav-tabs" aria-label="Portal Bölümleri">
+                    <button type="button" class="dev-nav-tab active" data-sec="bots"
+                        onclick="DevPortal.setSection('bots')">
+                        <span class="ms-icon">smart_toy</span>
+                        <span>Botlarım</span>
+                    </button>
+                    <button type="button" class="dev-nav-tab" data-sec="docs" onclick="DevPortal.setSection('docs')">
+                        <span class="ms-icon">menu_book</span>
+                        <span>API Dokümantasyonu</span>
+                    </button>
+                    <a class="dev-nav-tab" href="/botlar">
+                        <span class="ms-icon">explore</span>
+                        <span>Botları Keşfet</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="dev-top-actions">
+                <a class="dev-btn dev-btn-tonal" href="/status" target="_blank">
+                    <span class="ms-icon">monitor_heart</span>
+                    <span>Status</span>
+                </a>
+                <a class="dev-btn dev-btn-tonal" href="/kesfet">
+                    <span class="ms-icon">arrow_back</span>
+                    <span>Ana Platforma Dön</span>
+                </a>
+                <button type="button" class="dev-icon-btn" onclick="DevPortal.toggleTheme()" title="Tema Değiştir">
+                    <span class="ms-icon" id="devThemeIcon">light_mode</span>
+                </button>
+                <div id="devUserBadgeWrap"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dev-main" id="devRoot"></main>
+
+    <!-- YENİ BOT MODAL -->
+    <div class="dev-modal-backdrop hidden" id="createBotModal"
+        onclick="if(event.target===this) DevPortal.closeModal('createBotModal')">
+        <div class="dev-modal">
+            <div class="dev-modal-head">
+                <div>
+                    <h2>Yeni Bot Oluştur</h2>
+                    <p>Uygulama adı, kalıcı <code>slug#0000</code> etiketi ve kısa özet belirle.</p>
+                </div>
+                <button type="button" class="dev-icon-btn" onclick="DevPortal.closeModal('createBotModal')"><span
+                        class="ms-icon">close</span></button>
+            </div>
+            <label class="dev-field">
+                <span>Bot Adı (En fazla 28 karakter)</span>
+                <input type="text" id="newBotName" maxlength="28" placeholder="Örn: Müzik Asistanı">
+            </label>
+            <label class="dev-field">
+                <span>Bot Kullanıcı Adı (Slug · Otomatik #0000 atanır)</span>
+                <input type="text" id="newBotSlug" maxlength="32" placeholder="Örn: muzik_asistani">
+            </label>
+            <label class="dev-field">
+                <span>Kısa Açıklama</span>
+                <input type="text" id="newBotShortDesc" maxlength="160"
+                    placeholder="Botlar sayfasında kartta görünecek kısa tanıtım...">
+            </label>
+            <label class="dev-field">
+                <span>Detaylı Açıklama</span>
+                <textarea id="newBotLongDesc" rows="3" maxlength="2500"
+                    placeholder="Komutlar, özellikler ve kurulum detayları..."></textarea>
+            </label>
+            <div class="dev-err" id="createBotErr"></div>
+            <div class="dev-modal-foot">
+                <button type="button" class="dev-btn dev-btn-ghost"
+                    onclick="DevPortal.closeModal('createBotModal')">Vazgeç</button>
+                <button type="button" class="dev-btn dev-btn-primary" onclick="DevPortal.submitCreateBot()">
+                    <span class="ms-icon">add_circle</span>
+                    <span>Oluştur ve Token Al</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEK SEFERLİK TOKEN MODAL -->
+    <div class="dev-modal-backdrop hidden" id="tokenRevealModal"
+        onclick="if(event.target===this) DevPortal.closeModal('tokenRevealModal')">
+        <div class="dev-modal">
+            <div class="dev-modal-head">
+                <div>
+                    <h2>Bot Tokeniniz Hazır</h2>
+                    <p>Güvenlik nedeniyle token yalnızca şu an tam gösterilir. Kopyalayıp güvenle saklayın.</p>
+                </div>
+                <button type="button" class="dev-icon-btn" onclick="DevPortal.closeModal('tokenRevealModal')"><span
+                        class="ms-icon">close</span></button>
+            </div>
+            <div class="dev-token-reveal" id="tokenRevealValue"></div>
+            <div class="dev-modal-foot" style="margin-top:16px;">
+                <button type="button" class="dev-btn dev-btn-primary" onclick="DevPortal.copyRevealedToken()">
+                    <span class="ms-icon">content_copy</span>
+                    <span>Tokeni Kopyala</span>
+                </button>
+                <button type="button" class="dev-btn dev-btn-tonal"
+                    onclick="DevPortal.closeModal('tokenRevealModal')">Anladım, Kaydettim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN ONAY MODALI -->
+    <div class="dev-modal-backdrop hidden" id="devConfirmModal"
+        onclick="if(event.target===this) DevPortal.closeModal('devConfirmModal')">
+        <div class="dev-modal" style="max-width:440px;">
+            <div class="dev-modal-head">
+                <div>
+                    <h2 id="devConfirmTitle">Onay</h2>
+                    <p id="devConfirmBody"></p>
+                </div>
+                <button type="button" class="dev-icon-btn" onclick="DevPortal.closeModal('devConfirmModal')"><span
+                        class="ms-icon">close</span></button>
+            </div>
+            <div class="dev-modal-foot" style="margin-top:16px;">
+                <button type="button" class="dev-btn dev-btn-ghost"
+                    onclick="DevPortal.closeModal('devConfirmModal')">Vazgeç</button>
+                <button type="button" class="dev-btn dev-btn-danger" id="devConfirmOkBtn"
+                    onclick="DevPortal.runConfirmAction()">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dev-toast hidden" id="devToast"></div>
+
+    <script src="/js/image-cropper-v23.js?v=35"></script>
+    <script src="/js/developer-docs.js?v=40"></script>
+    <script src="/js/developer.js?v=40"></script>
+</body>
+
+</html>

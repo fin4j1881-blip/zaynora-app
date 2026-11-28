@@ -1,0 +1,9 @@
+{
+  "mode": "spritesheet",
+  "atlasUrl": "/img/effects/dark-samurai/atlas.png",
+  "posterUrl": "/img/effects/dark-samurai/poster.png",
+  "cols": 6,
+  "rows": 6,
+  "frameCount": 35,
+  "fps": 20
+}

@@ -1,0 +1,6 @@
+**
+!apps/api/**/*.go
+!apps/api/go.mod
+!apps/api/go.sum
+!apps/api/uploads
+!apps/web

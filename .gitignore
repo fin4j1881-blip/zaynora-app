@@ -1,0 +1,21 @@
+# Binaries & build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+apps/api/zaynora
+
+# Logs & temp
+*.log
+*.tmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
+!.env.example
