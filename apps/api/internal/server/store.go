@@ -67,18 +67,29 @@ func handleStoreBuy(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"status": "equipped", "user": updated})
 		return
 	}
-	if u.Credits < ef.Price {
-		writeErr(w, http.StatusBadRequest, fmt.Sprintf("Yetersiz kredi (%d kredi gerekiyor).", ef.Price))
+	ps := getPaymentSettings()
+	if !ps.CreditsEnabled {
+		writeErr(w, http.StatusBadRequest, "Kredi ile ödeme bu sunucuda kapalı.")
 		return
 	}
+	item, found := getStoreItemByID(ef.ID)
+	if !found || !item.IsActive {
+		writeErr(w, http.StatusNotFound, "Profil süsü satışta değil.")
+		return
+	}
+	cost := creditPriceFor(item.PriceTL, ps)
 	newOwned := append(u.OwnedEffects, ef.ID)
-	_, err = db.Exec("UPDATE users SET credits = credits - ?, owned_effects = ?, "+col+" = ? WHERE username = ?",
-		ef.Price, strings.Join(newOwned, ","), ef.ID, uname)
+	res, err := db.Exec("UPDATE users SET credits = credits - ?, owned_effects = ?, "+col+" = ? WHERE username = ? AND credits >= ?",
+		cost, strings.Join(newOwned, ","), ef.ID, uname, cost)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, "Satın alma tamamlanamadı.")
 		return
 	}
-	database.LogCredit(db, uname, -ef.Price, "Profil Süsü: "+ef.Name)
+	if n, _ := res.RowsAffected(); n == 0 {
+		writeErr(w, http.StatusPaymentRequired, fmt.Sprintf("Yetersiz kredi (%d kredi gerekiyor).", cost))
+		return
+	}
+	database.LogCredit(db, uname, -cost, "Profil Süsü: "+ef.Name)
 	updated, _ := fetchUserByUsername(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	writeJSON(w, http.StatusOK, map[string]any{"status": "bought", "user": updated})

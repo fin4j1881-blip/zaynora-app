@@ -18,6 +18,34 @@ window.ZaynoraPremiumStoreV36 = (() => {
     };
 
     const fmtTL = (val) => `${Number(val || 0).toFixed(2).replace('.', ',')} TL`;
+    const fmtCr = (val) => `${Number(val || 0).toLocaleString('tr-TR')} Kredi`;
+
+    /** Mağazanın sunduğu ödeme yöntemleri (sunucu ayarı). */
+    function paymentInfo() {
+        const p = state.catalog?.payment;
+        if (p) return p;
+        return { credits_enabled: false, shopier_enabled: Boolean(state.catalog?.shopier_enabled), credits_per_tl: 10 };
+    }
+
+    function creditCost(item, qty = 1) {
+        const per = Number(item?.price_credits) || Math.ceil(Number(item?.price_tl || 0) * (paymentInfo().credits_per_tl || 10));
+        return per * qty;
+    }
+
+    /** Fiyat etiketi: açık olan yöntemlere göre "500 Kredi · 49,99 TL". */
+    function priceLabel(item, qty = 1) {
+        const p = paymentInfo();
+        const parts = [];
+        if (p.credits_enabled) parts.push(fmtCr(creditCost(item, qty)));
+        if (p.shopier_enabled || !p.credits_enabled) parts.push(fmtTL(Number(item?.price_tl || 0) * qty));
+        return parts.join(' · ');
+    }
+
+    function myCredits() {
+        const me = window.App?.state?.me;
+        if (me && typeof me.credits === 'number') return me.credits;
+        return Number(state.catalog?.my_credits || 0);
+    }
 
     async function loadCatalog(force = false) {
         if (state.catalog && !force) return state.catalog;
@@ -160,7 +188,7 @@ window.ZaynoraPremiumStoreV36 = (() => {
                                     <div class="s36-plan-name">${esc(pl.name)}</div>
                                     <div class="s36-plan-sub">${esc(pl.subtitle || '')}</div>
                                     <div class="s36-plan-price">
-                                        <strong>${isDemo ? '0,00 TL' : fmtTL(pl.price_tl)}</strong>
+                                        <strong>${isDemo ? '0,00 TL' : priceLabel(pl)}</strong>
                                         <span>${period}</span>
                                         ${isDemo ? `<s class="s36-orig-tl">${fmtTL(pl.price_tl)}</s>` : ''}
                                     </div>
@@ -205,6 +233,20 @@ window.ZaynoraPremiumStoreV36 = (() => {
                 </div>
             </div>
 
+            ${me && paymentInfo().credits_enabled ? `
+                <div class="s45-credit-bar">
+                    <div class="s45-credit-bal">
+                        <span class="ms-icon">toll</span>
+                        <div>
+                            <span class="s45-credit-lbl">Kredi bakiyen</span>
+                            <strong class="mono">${fmtCr(myCredits())}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="m3-btn m3-btn-tonal small" onclick="ZaynoraPremiumStoreV36.claimDailyCredits()">
+                        <span class="ms-icon">redeem</span><span>+150 Günlük Kredi</span>
+                    </button>
+                </div>` : ''}
+
             ${me && state.activeTab !== 'boost' ? '<div id="zsChestMount" class="zs-chest-mount"></div>' : ''}
 
             ${(state.activeTab === 'all' || state.activeTab === 'boost') ? `
@@ -213,7 +255,7 @@ window.ZaynoraPremiumStoreV36 = (() => {
                         <div class="s36-boost-orb"><span class="ms-icon">bolt</span></div>
                         <div>
                             <div class="s36-boost-kicker">SUNUCUNU GÜÇLENDİR · SEVİYE 1 (2) · SEVİYE 2 (7) · SEVİYE 3 (14 → GUILD TAG!)</div>
-                            <h3>${esc(boostItem.name)} — ${isDemo ? '0,00 TL (Demo)' : fmtTL(boostItem.price_tl)}</h3>
+                            <h3>${esc(boostItem.name)} — ${isDemo ? '0,00 TL (Demo)' : priceLabel(boostItem)}</h3>
                             <p>${esc(boostItem.description || 'Sunucularına özel banner, 100 emoji, 50 MB yükleme, özel davet linki ve 3. Seviyede üyelere özel GUILD TAG kazandır!')}</p>
                         </div>
                     </div>
@@ -298,7 +340,7 @@ window.ZaynoraPremiumStoreV36 = (() => {
                         } else {
                             ctaHtml = `
                                 <button type="button" class="m3-btn m3-btn-filled small" style="flex:1;" onclick="ZaynoraPremiumStoreV36.openCheckout({item_type:'cosmetic', item_id:'${esc(ef.id)}'})">
-                                    <span>${isDemo ? 'Demo ile Al (0 TL)' : `Satın Al · ${fmtTL(ef.price_tl)}`}</span>
+                                    <span>${isDemo ? 'Demo ile Al (0 TL)' : `Satın Al · ${paymentInfo().credits_enabled ? fmtCr(creditCost(ef)) : fmtTL(ef.price_tl)}`}</span>
                                 </button>`;
                         }
                         const prevBtnHtml = !isPlate
@@ -310,7 +352,7 @@ window.ZaynoraPremiumStoreV36 = (() => {
                                 <div class="s36-item-preview ${!isAvatar && !isPlate ? 'is-card-prev' : ''}">
                                     ${previewHtml}
                                     <span class="s36-cat-chip">${esc(ef.subtitle || (isAvatar ? 'Avatar Süsü' : (isPlate ? 'İsim Plakası' : 'Kart Efekti')))}</span>
-                                    ${owned ? `<span class="s36-own-chip">Sahipsin</span>` : `<span class="s36-price-chip">${isDemo ? '0,00 TL' : fmtTL(ef.price_tl)}</span>`}
+                                    ${owned ? `<span class="s36-own-chip">Sahipsin</span>` : `<span class="s36-price-chip">${isDemo ? '0,00 TL' : priceLabel(ef)}</span>`}
                                 </div>
                                 <div class="s36-item-body">
                                     <h4>${esc(ef.name)}</h4>
@@ -391,10 +433,28 @@ window.ZaynoraPremiumStoreV36 = (() => {
             item_id: item.id,
             item,
             quantity: Math.max(1, Math.min(14, Number(opts.quantity || 1))),
-            community_public_id: opts.community_public_id || ''
+            community_public_id: opts.community_public_id || '',
+            method: paymentInfo().credits_enabled ? 'credits' : 'shopier'
         };
         renderCheckoutModal();
         M3UI.openModal('zaynoraCheckoutModal');
+    }
+
+    function setCheckoutMethod(method) {
+        if (!state.checkoutCtx) return;
+        state.checkoutCtx.method = method === 'shopier' ? 'shopier' : 'credits';
+        renderCheckoutModal();
+    }
+
+    async function claimDailyCredits() {
+        try {
+            const res = await window.App.api('/api/credits/daily', { method: 'POST' });
+            if (res.user) window.App.state.me = { ...window.App.state.me, credits: res.user.credits };
+            M3UI.showToast({ title: `+${res.added || 150} Kredi`, body: 'Günlük kredin hesabına eklendi.', icon: 'toll' });
+            renderStore(true);
+        } catch (err) {
+            M3UI.showToast({ title: 'Günlük kredi', body: err.message, icon: 'schedule' });
+        }
     }
 
     function setCheckoutQty(delta) {
@@ -408,12 +468,31 @@ window.ZaynoraPremiumStoreV36 = (() => {
         const ctx = state.checkoutCtx;
         if (!dlg || !ctx) return;
         const isDemo = Boolean(state.catalog?.is_admin_demo || window.App?.state?.isAdminDemo);
-        const total = Number(ctx.item.price_tl || 0) * (ctx.item_type === 'boost' ? ctx.quantity : 1);
+        const qty = ctx.item_type === 'boost' ? ctx.quantity : 1;
+        const total = Number(ctx.item.price_tl || 0) * qty;
+        const pay = paymentInfo();
+        if (ctx.method === 'credits' && !pay.credits_enabled) ctx.method = 'shopier';
+        if (ctx.method === 'shopier' && !pay.shopier_enabled && pay.credits_enabled) ctx.method = 'credits';
+        const useCredits = !isDemo && ctx.method === 'credits';
+        const cost = creditCost(ctx.item, qty);
+        const balance = myCredits();
+        const shortBy = Math.max(0, cost - balance);
+        const noMethod = !isDemo && !pay.credits_enabled && !pay.shopier_enabled;
+        const title = isDemo ? 'Admin Demo Onayı' : (useCredits ? 'Kredi ile Öde' : 'Güvenli Ödeme — Shopier');
+        const methodPicker = !isDemo && pay.credits_enabled && pay.shopier_enabled ? `
+            <div class="s45-pay-methods" role="radiogroup" aria-label="Ödeme yöntemi">
+                <button type="button" role="radio" aria-checked="${useCredits}" class="s45-pay-opt ${useCredits ? 'is-selected' : ''}" onclick="ZaynoraPremiumStoreV36.setCheckoutMethod('credits')">
+                    <span class="ms-icon">toll</span><span><strong>Kredi</strong><small>${fmtCr(cost)}</small></span>
+                </button>
+                <button type="button" role="radio" aria-checked="${!useCredits}" class="s45-pay-opt ${!useCredits ? 'is-selected' : ''}" onclick="ZaynoraPremiumStoreV36.setCheckoutMethod('shopier')">
+                    <span class="ms-icon">credit_card</span><span><strong>Shopier</strong><small>${fmtTL(total)}</small></span>
+                </button>
+            </div>` : '';
 
         dlg.innerHTML = `
             <div class="modal-header">
                 <div>
-                    <h2>${isDemo ? 'Admin Demo Onayı' : 'Güvenli Ödeme — Shopier'}</h2>
+                    <h2>${title}</h2>
                     <p>${esc(ctx.item.name)}</p>
                 </div>
                 <button type="button" class="m3-icon-btn" onclick="M3UI.closeModal('zaynoraCheckoutModal')"><span class="ms-icon">close</span></button>
@@ -432,11 +511,24 @@ window.ZaynoraPremiumStoreV36 = (() => {
                 ${ctx.community_public_id ? `<div class="s36-co-row"><span>Hedef Sunucu</span><strong class="mono">${esc(ctx.community_public_id)}</strong></div>` : ''}
                 <div class="s36-co-row is-total">
                     <span>Ödenecek Tutar</span>
-                    <strong>${isDemo ? '0,00 TL (Admin Demo)' : fmtTL(total)}</strong>
+                    <strong>${isDemo ? '0,00 TL (Admin Demo)' : (useCredits ? fmtCr(cost) : fmtTL(total))}</strong>
                 </div>
+                ${useCredits ? `
+                    <div class="s36-co-row"><span>Bakiyen</span><strong class="mono">${fmtCr(balance)}</strong></div>
+                    <div class="s36-co-row"><span>İşlem sonrası</span><strong class="mono ${shortBy ? 's45-neg' : ''}">${shortBy ? `${fmtCr(shortBy)} eksik` : fmtCr(balance - cost)}</strong></div>` : ''}
             </div>
 
-            ${isDemo ? `
+            ${methodPicker}
+
+            ${noMethod ? `
+                <div class="s36-co-trust">
+                    <span class="ms-icon">block</span>
+                    <div><strong>Ödeme kapalı:</strong> Bu sunucuda şu an hiçbir ödeme yöntemi açık değil.</div>
+                </div>` : useCredits ? `
+                <div class="s36-co-trust is-demo">
+                    <span class="ms-icon">toll</span>
+                    <div><strong>Kredi ile ödeme:</strong> Onayladığında ${fmtCr(cost)} bakiyenden düşülür ve ürün hesabına anında tanımlanır.</div>
+                </div>` : isDemo ? `
                 <div class="s36-co-trust is-demo">
                     <span class="ms-icon">admin_panel_settings</span>
                     <div><strong>Admin Demo Aktif:</strong> Kart gerekmez — onayladığınız anda ürün hesabınıza ücretsiz tanımlanır.</div>
@@ -453,9 +545,9 @@ window.ZaynoraPremiumStoreV36 = (() => {
             <div class="form-error" id="s36CheckoutErr"></div>
             <div class="modal-footer">
                 <button type="button" class="m3-btn m3-btn-text" onclick="M3UI.closeModal('zaynoraCheckoutModal')">Vazgeç</button>
-                <button type="button" class="m3-btn m3-btn-filled" ${state.checkoutBusy ? 'disabled' : ''} onclick="ZaynoraPremiumStoreV36.submitCheckout()">
-                    <span class="ms-icon">${isDemo ? 'bolt' : 'lock'}</span>
-                    <span>${state.checkoutBusy ? 'İşleniyor...' : (isDemo ? 'Anında Aktifleştir (0 TL)' : `Shopier ile Öde (${fmtTL(total)})`)}</span>
+                <button type="button" class="m3-btn m3-btn-filled" ${state.checkoutBusy || noMethod || (useCredits && shortBy > 0) ? 'disabled' : ''} onclick="ZaynoraPremiumStoreV36.submitCheckout()">
+                    <span class="ms-icon">${isDemo ? 'bolt' : (useCredits ? 'toll' : 'lock')}</span>
+                    <span>${state.checkoutBusy ? 'İşleniyor...' : (isDemo ? 'Anında Aktifleştir (0 TL)' : (useCredits ? (shortBy > 0 ? 'Yetersiz Kredi' : `Kredi ile Öde (${fmtCr(cost)})`) : `Shopier ile Öde (${fmtTL(total)})`))}</span>
                 </button>
             </div>`;
     }
@@ -466,7 +558,8 @@ window.ZaynoraPremiumStoreV36 = (() => {
         const isDemo = Boolean(state.catalog?.is_admin_demo || window.App?.state?.isAdminDemo);
         const errEl = document.getElementById('s36CheckoutErr');
         if (errEl) errEl.textContent = '';
-        const accepted = isDemo || Boolean(document.getElementById('s36AcceptTermsChk')?.checked);
+        const useCredits = !isDemo && ctx.method === 'credits';
+        const accepted = isDemo || useCredits || Boolean(document.getElementById('s36AcceptTermsChk')?.checked);
         if (!accepted) {
             if (errEl) errEl.textContent = 'Lütfen Mesafeli Satış ve KVKK onay kutusunu işaretleyin.';
             return;
@@ -481,7 +574,8 @@ window.ZaynoraPremiumStoreV36 = (() => {
                     item_id: ctx.item_id,
                     quantity: ctx.quantity,
                     community_public_id: ctx.community_public_id,
-                    accept_terms: true
+                    accept_terms: true,
+                    payment_method: isDemo ? '' : ctx.method
                 })
             });
             state.checkoutBusy = false;
@@ -502,7 +596,13 @@ window.ZaynoraPremiumStoreV36 = (() => {
                 window.App.refreshUsers?.();
             }
             M3UI.closeModal('zaynoraCheckoutModal');
-            M3UI.showToast({ title: 'Satın Alma Tamamlandı!', body: `${ctx.item.name} hesabına tanımlandı.`, icon: 'check_circle' });
+            M3UI.showToast({
+                title: 'Satın Alma Tamamlandı!',
+                body: res.provider === 'credits'
+                    ? `${ctx.item.name} hesabına tanımlandı · ${fmtCr(res.credits_spent)} harcandı.`
+                    : `${ctx.item.name} hesabına tanımlandı.`,
+                icon: 'check_circle'
+            });
             await renderStore(true);
             if (ctx.item_type === 'premium' && document.getElementById('editProfileModal')?.classList.contains('is-open')) {
                 window.App.openEditProfileModal();
@@ -619,6 +719,8 @@ window.ZaynoraPremiumStoreV36 = (() => {
         claimWithPremium,
         renderBillingTab,
         cancelSubscription,
-        fmtTL
+        fmtTL,
+        setCheckoutMethod,
+        claimDailyCredits
     };
 })();

@@ -35,3 +35,12 @@ func migrateV44Social(db *sql.DB) {
 		INDEX idx_dec_expiry (restored, expires_at)
 	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`)
 }
+
+// migrateV45Payments adds operator-editable platform settings (payment methods, credit rate).
+func migrateV45Payments(db *sql.DB) {
+	_, _ = db.Exec(`CREATE TABLE IF NOT EXISTS platform_settings (
+		k VARCHAR(64) NOT NULL PRIMARY KEY,
+		v VARCHAR(255) NOT NULL DEFAULT '',
+		updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`)
+}

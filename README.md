@@ -90,4 +90,5 @@ Zaynora, [fin4j1881-blip](https://github.com/fin4j1881-blip) tarafından gelişt
 
 ## Lisans
 
-[MIT](LICENSE) © 2026 fin4j1881-blip
+- **Kod:** [MIT](LICENSE) © 2026 fin4j1881-blip. Dilediğin gibi kullanabilir, değiştirebilir ve dağıtabilirsin.
+- **Görseller:** Efekt görselleri, katalog paketleri, logo, banner ve uygulama simgeleri MIT kapsamında **değildir**; tüm hakları saklıdır. Ayrıntılar ve dosya listesi için [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Kodu kendi projende kullanıyorsan bu görsellerin yerine kendi görsellerini koymalısın.
