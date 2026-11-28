@@ -72,7 +72,20 @@ const userSelectCols = `id, username, public_id, display_name, bio, avatar_url, 
 	media_id, media_title, media_author, media_thumb, media_duration, media_started_at,
 	media_duration_sec, media_position_sec, media_is_paused, media_started_at_ms, current_room_id, COALESCE(is_bot, 0), COALESCE(rail_layout, '')`
 
+// fetchUserByUsername returns a user without private account fields (email, birth date),
+// so it is safe to send to anyone. Use fetchSelfUser when answering the account owner.
 func fetchUserByUsername(username string) (model.User, error) {
+	u, err := fetchSelfUser(username)
+	if err == nil {
+		u.Email = ""
+		u.BirthDate = ""
+	}
+	return u, err
+}
+
+// fetchSelfUser returns the full user record, including email and birth date.
+// Only send its result to the account owner.
+func fetchSelfUser(username string) (model.User, error) {
 	u, err := scanUser(db.QueryRow("SELECT "+userSelectCols+" FROM users WHERE username = ?", username))
 	if err == nil {
 		u.Badges = fetchUserBadges(u.Username)
@@ -116,6 +129,10 @@ func handleUsersRoute(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write(raw)
+		return
+	}
+	if strings.HasSuffix(trimmed, "/music-stats") {
+		handleUserMusicStats(w, r, strings.TrimSuffix(trimmed, "/music-stats"))
 		return
 	}
 	if strings.HasSuffix(trimmed, "/mutual-communities") {

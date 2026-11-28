@@ -90,7 +90,7 @@ func handleOAuth2Info(w http.ResponseWriter, r *http.Request) {
 	}
 	var mePtr *model.User
 	if uname := currentUsername(r); uname != "" {
-		if u, err := fetchUserByUsername(uname); err == nil {
+		if u, err := fetchSelfUser(uname); err == nil {
 			mePtr = &u
 		}
 	}
@@ -237,7 +237,7 @@ func handleOAuth2Me(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusUnauthorized, "Erişim tokenı geçersiz veya süresi dolmuş.")
 		return
 	}
-	u, err := fetchUserByUsername(uname)
+	u, err := fetchSelfUser(uname)
 	if err != nil {
 		writeErr(w, http.StatusNotFound, "Kullanıcı bulunamadı.")
 		return

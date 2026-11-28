@@ -268,8 +268,8 @@
                             <span class="ms-icon">content_copy</span><span>Kopyala</span>
                         </button>
                     </div>
-                    ${me.email ? `<div class="muted small" style="margin-top:10px;">E-posta: <strong>${esc(me.email)}</strong></div>` : ''}
-                    ${me.birth_date ? `<div class="muted small" style="margin-top:4px;">Doğum Tarihi: <strong>${esc(me.birth_date)}</strong></div>` : ''}
+                    ${(me.email || App.state.mePrivate?.email) ? `<div class="muted small" style="margin-top:10px;">E-posta: <strong>${esc(me.email || App.state.mePrivate?.email)}</strong></div>` : ''}
+                    ${(me.birth_date || App.state.mePrivate?.birth_date) ? `<div class="muted small" style="margin-top:4px;">Doğum Tarihi: <strong>${esc(me.birth_date || App.state.mePrivate?.birth_date)}</strong></div>` : ''}
                     <div style="margin-top:14px;">
                         <button class="m3-btn m3-btn-tonal small" onclick="ZaynoraSettingsModal.close();App.openEditProfileModal()">
                             <span class="ms-icon">edit</span><span>Profili, Fontu & İsim Plakasını Düzenle</span>

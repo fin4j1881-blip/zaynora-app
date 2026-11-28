@@ -121,7 +121,7 @@ func handleStoreEquip(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	u, err := fetchUserByUsername(uname)
-	if err != nil || !userOwnsEffect(u, efID) {
+	if err != nil || !userCanUseEffect(u, efID) {
 		writeErr(w, http.StatusForbidden, "Önce bu profil süsünü satın almalısınız.")
 		return
 	}

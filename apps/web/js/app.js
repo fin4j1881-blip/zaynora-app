@@ -302,6 +302,7 @@
 
     async function hydrateRouteFromPath(pathname) {
         const p = (pathname || '/').replace(/\/+$/, '') || '/';
+        if (p.startsWith('/parti/') && window.ZaynoraSocial && await window.ZaynoraSocial.handlePartyRoute(p)) return;
         if (p.startsWith('/davet/')) {
             const code = decodeURIComponent(p.slice(7));
             await window.ZaynoraCommunities.joinByInviteCode(code, true);
@@ -356,6 +357,7 @@
         try {
             const boot = await api('/api/bootstrap');
             state.me = boot.me || null;
+            state.mePrivate = { email: boot.me?.email || '', birth_date: boot.me?.birth_date || '' };
             state.users = boot.users || [];
             state.rooms = boot.rooms || [];
             state.statusModes = boot.status_modes || [];
@@ -382,6 +384,7 @@
         ]);
         window.ZaynoraCommunityAdmin?.renderSidebarCommunities?.();
         await hydrateRouteFromPath(window.location.pathname);
+        if (state.me) window.ZaynoraSocial?.refreshChest?.();
 
         window.addEventListener('popstate', () => hydrateRouteFromPath(window.location.pathname));
 
@@ -731,6 +734,7 @@
             const res = await api(endpoint, { method: 'POST', body: JSON.stringify({ username, display_name: displayName, email, birth_date: birthDate, password }) });
             state.token = res.token;
             state.me = res.user;
+            state.mePrivate = { email: res.user?.email || '', birth_date: res.user?.birth_date || '' };
             localStorage.setItem('zaynora_token', state.token);
             M3UI.closeModal('authModal');
             connectSSE();
@@ -738,6 +742,8 @@
             await Promise.all([refreshUsers(), refreshRooms(), refreshFriends(), window.ZaynoraRoomsDM.refreshConversations(), window.ZaynoraPlaylists.refreshPlaylists(), window.ZaynoraCommunities.refreshCommunities(), window.ZaynoraCommExtras?.refreshMyEmojis?.(), window.ZaynoraStickersV37?.refreshMyStickers?.(), window.ZaynoraListenSync?.refreshState?.()]);
             window.ZaynoraCommunityAdmin?.renderSidebarCommunities?.();
             if (state.view === 'landing') navigate('discover', { replaceUrl: true });
+            window.ZaynoraSocial?.consumePendingParty?.();
+            window.ZaynoraSocial?.refreshChest?.();
             M3UI.showToast({ title: `Hoş geldin, ${state.me.display_name}!`, icon: 'check_circle' });
         } catch (err) {
             errEl.textContent = err.message;

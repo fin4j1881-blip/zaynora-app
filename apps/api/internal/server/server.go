@@ -46,6 +46,7 @@ func Run() {
 	botGW = NewBotGateway(db, hub)
 	go StartTurnServer()
 	StartStatusMonitor()
+	StartChestExpiryWorker()
 
 	listenAddr := strings.TrimSpace(os.Getenv("ZAYNORA_PORT"))
 	if listenAddr == "" {

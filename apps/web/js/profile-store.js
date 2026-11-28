@@ -92,7 +92,10 @@
         if (isBot) {
             actionBtns = '';
         } else if (isMe) {
-            actionBtns = `<button class="m3-btn m3-btn-tonal small" onclick="M3UI.closeModal('profileModal');App.openEditProfileModal()"><span class="ms-icon">edit</span><span>Profili Düzenle</span></button>`;
+            actionBtns = `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="m3-btn m3-btn-tonal small" onclick="M3UI.closeModal('profileModal');App.openEditProfileModal()"><span class="ms-icon">edit</span><span>Profili Düzenle</span></button>
+                <button class="m3-btn m3-btn-outlined small" onclick="ZaynoraSocial.copyPartyLink()" title="Linki açan herkes çaldığın parçaya katılır"><span class="ms-icon">celebration</span><span>Parti Linki</span></button>
+            </div>`;
         } else if (rel === 'blocked_by_me') {
             actionBtns = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <button class="m3-btn m3-btn-tonal small" onclick="ZaynoraRoomsDM.unblockUser('${esc(u.username)}').then(()=>App.openProfileModal('${esc(u.username)}'))">
@@ -172,7 +175,8 @@
                         <div class="live-progress-bar"><div class="live-progress-fill" style="width:${pct}%"></div></div>
                         <span class="live-progress-time">${dur > 0 ? `${window.ZaynoraPlayer.fmtTime(pos)} / ${window.ZaynoraPlayer.fmtTime(dur)}` : `${window.ZaynoraPlayer.fmtTime(pos)} CANLI`}</span>
                     </div>
-                </div>` : ''}`;
+                </div>` : ''}
+            ${!isBot && window.ZaynoraSocial ? window.ZaynoraSocial.musicShowcasePlaceholder(u.username) : ''}`;
 
         const uDisplayObj = serverNickname ? { ...u, display_name: serverNickname } : u;
         const subIdentity = isBot
@@ -201,6 +205,7 @@
             <div id="pmTabAbout" class="${activeTab === 'about' ? '' : 'hidden'}">${aboutHtml}</div>
             ${showMutualTab ? `<div id="pmTabMutual" class="${activeTab === 'mutual' ? '' : 'hidden'}"><div class="pm-mutual-list" id="pmMutualList"><span class="muted small">Yükleniyor...</span></div></div>` : ''}`;
         A.activateAvatarDecorations(body);
+        if (!isBot) window.ZaynoraSocial?.hydrateMusicShowcase?.(u.username);
         if (showMutualTab && !opts.keepDecorCanvas) {
             A.api(`/api/users/${encodeURIComponent(u.username)}/mutual-communities`).then((list) => {
                 if (window.currentOpenProfileUser !== u.username) return;
@@ -285,6 +290,8 @@
         document.getElementById('epBio').value = state.me.bio || '';
 
         const owned = new Set(state.me.owned_effects || []);
+        const trialId = window.ZaynoraSocial?.trialEffectId?.();
+        if (trialId) owned.add(trialId);
         const avatarOpts = [{ id: 'none', name: 'Süs Yok', subtitle: 'Temiz profil logosu' }, ...state.effects.filter((e) => e.category === 'avatar' && owned.has(e.id))];
         const cardOpts = [{ id: 'none', name: 'Efekt Yok', subtitle: 'Sade profil kartı' }, ...state.effects.filter((e) => e.category === 'card' && owned.has(e.id))];
         const plateOpts = [{ id: 'none', name: 'Plaka Yok', subtitle: 'Sade üye satırı' }, ...state.effects.filter((e) => e.category === 'nameplate' && owned.has(e.id))];

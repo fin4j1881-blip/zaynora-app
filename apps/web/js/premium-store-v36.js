@@ -205,6 +205,8 @@ window.ZaynoraPremiumStoreV36 = (() => {
                 </div>
             </div>
 
+            ${me && state.activeTab !== 'boost' ? '<div id="zsChestMount" class="zs-chest-mount"></div>' : ''}
+
             ${(state.activeTab === 'all' || state.activeTab === 'boost') ? `
                 <div class="s36-boost-banner">
                     <div class="s36-boost-banner-left">
@@ -321,6 +323,7 @@ window.ZaynoraPremiumStoreV36 = (() => {
         `;
 
         bindInteractivePlanCards(root);
+        window.ZaynoraSocial?.hydrateChest?.();
 
         // Zero-Lag Store Preview: draw crisp static frames once, animate ONLY the single hovered card!
         const grid = document.getElementById('s36CosmeticsGrid');

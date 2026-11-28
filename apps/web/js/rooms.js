@@ -363,22 +363,30 @@
                     </div>` : ''}
 
                     <div style="margin-bottom:16px;">
-                        <strong style="font-size:14px;display:block;margin-bottom:8px;">Sıradaki Parçalar (${detail.queue?.length || 0})</strong>
+                        <strong style="font-size:14px;display:block;margin-bottom:2px;">Sıradaki Parçalar (${detail.queue?.length || 0})</strong>
+                        <div style="font-size:12px;color:var(--md-on-surface-variant);margin-bottom:8px;">Beğendiğin parçaya oy ver — en çok oy alan sıradaki parça olur.</div>
                         ${me ? `<div class="room-yt-picker-row" style="margin-bottom:8px;">
                             <input type="text" id="roomAddQueueInput" class="m3-input" placeholder="Parça ara veya YouTube / .mp4 linki yapıştır..." onkeydown="if(event.key==='Enter') ZaynoraRoomsDM.searchOrAddRoomQueue(${r.id})">
                             <button class="m3-btn m3-btn-tonal small" onclick="ZaynoraRoomsDM.searchOrAddRoomQueue(${r.id})">Ara / Ekle</button>
                         </div>
                         <div id="roomQueueSearchResults" class="picker-results-list" style="margin-bottom:10px;"></div>` : ''}
                         <div style="display:flex;flex-direction:column;gap:6px;">
-                            ${(detail.queue || []).map((q) => `
-                                <div class="picker-item" style="cursor:default;">
+                            ${(detail.queue || []).map((q, qi) => {
+                                const voted = Boolean(me && (q.voters || []).includes(me.username));
+                                return `
+                                <div class="picker-item room-queue-item${qi === 0 && q.votes > 0 ? ' is-top-voted' : ''}" style="cursor:default;">
+                                    ${me ? `<button type="button" class="room-vote-btn${voted ? ' is-voted' : ''}" onclick="ZaynoraRoomsDM.voteRoomQueue(${r.id}, ${q.id})" title="${voted ? 'Oyunu geri al' : 'Bu parçaya oy ver'}" aria-pressed="${voted}">
+                                        <span class="ms-icon">${voted ? 'thumb_up' : 'thumb_up_off_alt'}</span>
+                                        <span class="room-vote-count">${q.votes || 0}</span>
+                                    </button>` : `<span class="room-vote-btn is-static"><span class="ms-icon">thumb_up_off_alt</span><span class="room-vote-count">${q.votes || 0}</span></span>`}
                                     <img src="${esc(q.media_thumb)}" alt="">
                                     <div style="min-width:0;flex:1;">
                                         <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.media_title)}</div>
                                         <div style="font-size:11px;color:var(--md-on-surface-variant);">Ekleyen: @${esc(q.added_by)}</div>
                                     </div>
                                     ${(isHost || me?.username === q.added_by) ? `<button class="m3-icon-btn" onclick="ZaynoraRoomsDM.removeRoomQueue(${r.id}, ${q.id})"><span class="ms-icon" style="font-size:18px;">close</span></button>` : ''}
-                                </div>`).join('') || `<div style="font-size:12.5px;color:var(--md-on-surface-variant);">Sırada bekleyen parça yok.</div>`}
+                                </div>`;
+                            }).join('') || `<div style="font-size:12.5px;color:var(--md-on-surface-variant);">Sırada bekleyen parça yok.</div>`}
                         </div>
                     </div>
 
@@ -678,6 +686,14 @@
         try { await window.App.api(`/api/rooms/${roomID}/queue`, { method: 'POST', body: JSON.stringify({ action: 'next' }) }); } catch (_) {}
     }
 
+    async function voteRoomQueue(roomID, qid) {
+        try {
+            await window.App.api(`/api/rooms/${roomID}/queue`, { method: 'POST', body: JSON.stringify({ action: 'vote', queue_id: qid }) });
+        } catch (err) {
+            M3UI.showToast({ title: 'Oy verilemedi', body: err.message, icon: 'error' });
+        }
+    }
+
     async function removeRoomQueue(roomID, qid) {
         try { await window.App.api(`/api/rooms/${roomID}/queue`, { method: 'POST', body: JSON.stringify({ action: 'remove', queue_id: qid }) }); } catch (_) {}
     }
@@ -726,6 +742,7 @@
         addRoomQueueItem,
         hostRoomQueueNext,
         removeRoomQueue,
+        voteRoomQueue,
         deleteRoom
     });
 })();

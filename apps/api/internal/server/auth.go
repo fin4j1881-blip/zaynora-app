@@ -39,7 +39,7 @@ func handleBootstrap(w http.ResponseWriter, r *http.Request) {
 	var mePtr *model.User
 	uname := currentUsername(r)
 	if uname != "" {
-		if u, err := fetchUserByUsername(uname); err == nil {
+		if u, err := fetchSelfUser(uname); err == nil {
 			restoreActiveStatus(&u)
 			mePtr = &u
 		}
@@ -126,7 +126,7 @@ func handleRegister(w http.ResponseWriter, r *http.Request) {
 	database.LogCredit(db, uname, 500, "Hoş geldin kredisi")
 	recordAdminLog("user", "user_registered", "@"+uname, disp, "Yeni hesap oluşturuldu (+500 başlangıç kredisi)")
 	tok := createSession(w, r, uname)
-	u, _ := fetchUserByUsername(uname)
+	u, _ := fetchSelfUser(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	writeJSON(w, http.StatusCreated, map[string]any{"user": u, "token": tok, "friends_state": getFriendsPayload(uname)})
 }
@@ -166,7 +166,7 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	_, _ = db.Exec("UPDATE users SET status = ? WHERE username = ?", nextStatus, uname)
 	tok := createSession(w, r, uname)
-	u, _ := fetchUserByUsername(uname)
+	u, _ := fetchSelfUser(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	writeJSON(w, http.StatusOK, map[string]any{"user": u, "token": tok, "friends_state": getFriendsPayload(uname)})
 }
@@ -191,7 +191,7 @@ func handleMe(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"user": nil})
 		return
 	}
-	u, err := fetchUserByUsername(uname)
+	u, err := fetchSelfUser(uname)
 	if err != nil {
 		writeJSON(w, http.StatusOK, map[string]any{"user": nil})
 		return
