@@ -121,14 +121,14 @@ func handleProfileUpdate(w http.ResponseWriter, r *http.Request) {
 	activeEffect := strings.TrimSpace(req.ActiveEffect)
 	if activeEffect == "" || activeEffect == "none" {
 		activeEffect = "none"
-	} else if ef, ok := model.FindEffect(activeEffect); !ok || ef.Category != "card" || !userOwnsEffect(cur, activeEffect) {
+	} else if ef, ok := model.FindEffect(activeEffect); !ok || ef.Category != "card" || !userCanUseEffect(cur, activeEffect) {
 		writeErr(w, http.StatusForbidden, "Sahip olmadığınız bir kart efektini seçemezsiniz.")
 		return
 	}
 	activeAvDecor := strings.TrimSpace(req.ActiveAvatarDecor)
 	if activeAvDecor == "" || activeAvDecor == "none" {
 		activeAvDecor = "none"
-	} else if ef, ok := model.FindEffect(activeAvDecor); !ok || ef.Category != "avatar" || !userOwnsEffect(cur, activeAvDecor) {
+	} else if ef, ok := model.FindEffect(activeAvDecor); !ok || ef.Category != "avatar" || !userCanUseEffect(cur, activeAvDecor) {
 		writeErr(w, http.StatusForbidden, "Sahip olmadığınız bir avatar süsünü seçemezsiniz.")
 		return
 	}
@@ -138,7 +138,7 @@ func handleProfileUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	if activePlate == "" || activePlate == "none" {
 		activePlate = "none"
-	} else if ef, ok := model.FindEffect(activePlate); !ok || ef.Category != "nameplate" || !userOwnsEffect(cur, activePlate) {
+	} else if ef, ok := model.FindEffect(activePlate); !ok || ef.Category != "nameplate" || !userCanUseEffect(cur, activePlate) {
 		writeErr(w, http.StatusForbidden, "Sahip olmadığınız bir isim plakasını seçemezsiniz.")
 		return
 	}

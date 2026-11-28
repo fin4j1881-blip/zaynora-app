@@ -63,6 +63,13 @@ go run .
 
 The store ships 3 WebGL sprite-sheet packs (Karanlık Samuray, Gölge Ejderi, Kutsal Melek) and 16 Zaynora Katalog packs. Each pack includes an avatar decoration, a profile card effect and a nameplate. Assets live in `apps/web/img/effects` and `apps/web/img/zaynora-katalog`. Catalog metadata is in `apps/web/js/cosmetic-catalog.js` and the renderer is `apps/web/js/webgl-profil-efekti.js`. Store entries are in `apps/api/internal/model/store.go` and are seeded into the database on startup.
 
+## Social features
+
+- **Queue voting:** anyone in a listening room can upvote queued tracks. The queue is ranked by votes, and "Sıradakini Başlat" plays the top-voted track.
+- **Music showcase:** profiles show the 5 most-played tracks of the last 30 days plus weekly stats (plays, unique tracks, active days, top artist). Hidden when the user turns off activity sharing. History older than 90 days is pruned.
+- **Daily effect chest:** once a day, a user can open a chest that equips a random unowned cosmetic for 24 hours. When it expires, their previous choice comes back.
+- **Listening party links:** `/parti/<username>` connects the visitor to that user's live playback. Visitors who are not signed in are asked to sign up first and join automatically afterwards.
+
 ## Notes for self-hosting
 
 - Copy `.env.example` to `.env` and set strong passwords. Never commit `.env`.

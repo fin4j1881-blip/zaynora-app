@@ -149,19 +149,7 @@ func fetchRoomDetail(roomID int) (map[string]any, error) {
 		msgs = []model.RoomMessage{}
 	}
 
-	var queue []model.RoomQueueItem
-	if qrows, err := db.Query("SELECT id, room_id, added_by, media_id, media_title, media_author, media_thumb, media_duration FROM room_queue WHERE room_id = ? ORDER BY id ASC", roomID); err == nil {
-		for qrows.Next() {
-			var q model.RoomQueueItem
-			if qrows.Scan(&q.ID, &q.RoomID, &q.AddedBy, &q.MediaID, &q.MediaTitle, &q.MediaAuthor, &q.MediaThumb, &q.MediaDuration) == nil {
-				queue = append(queue, q)
-			}
-		}
-		qrows.Close()
-	}
-	if queue == nil {
-		queue = []model.RoomQueueItem{}
-	}
+	queue := fetchRoomQueueRanked(roomID)
 	return map[string]any{"room": rm, "messages": msgs, "queue": queue}, nil
 }
 
@@ -482,6 +470,7 @@ func handleRoomsSubroute(w http.ResponseWriter, r *http.Request) {
 			if !isDirectVideoURL(vid) {
 				_, _ = db.Exec("UPDATE users SET media_id=?, media_title=?, media_author=?, media_thumb=?, media_started_at=?, media_started_at_ms=?, media_is_paused=0 WHERE current_room_id=?",
 					vid, title, author, thumb, started, started*1000, roomID)
+				recordListenForRoom(roomID, vid, title, author, thumb)
 			}
 		}
 		updated, _ := fetchRoomByID(roomID)
@@ -524,21 +513,28 @@ func handleRoomsSubroute(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			_, _ = db.Exec("DELETE FROM room_queue WHERE id = ? AND room_id = ?", req.QueueID, roomID)
+			_, _ = db.Exec("DELETE FROM room_queue_votes WHERE queue_id = ? AND room_id = ?", req.QueueID, roomID)
+		} else if req.Action == "vote" {
+			if !toggleRoomQueueVote(roomID, req.QueueID, uname) {
+				writeErr(w, http.StatusNotFound, "Sırada böyle bir parça yok.")
+				return
+			}
 		} else if req.Action == "play_next" || req.Action == "next" {
 			if rm.HostUsername != uname {
 				writeErr(w, http.StatusForbidden, "Yalnızca kurucu sonraki parçaya geçebilir.")
 				return
 			}
-			var q model.RoomQueueItem
-			if db.QueryRow("SELECT id, media_id, media_title, media_author, media_thumb FROM room_queue WHERE room_id = ? ORDER BY id ASC LIMIT 1", roomID).
-				Scan(&q.ID, &q.MediaID, &q.MediaTitle, &q.MediaAuthor, &q.MediaThumb) == nil {
+			if ranked := fetchRoomQueueRanked(roomID); len(ranked) > 0 {
+				q := ranked[0]
 				_, _ = db.Exec("DELETE FROM room_queue WHERE id = ?", q.ID)
+				_, _ = db.Exec("DELETE FROM room_queue_votes WHERE queue_id = ?", q.ID)
 				started := time.Now().Unix()
 				_, _ = db.Exec("UPDATE rooms SET media_id=?, media_title=?, media_author=?, media_thumb=?, media_started_at=?, is_paused=0 WHERE id=?",
 					q.MediaID, q.MediaTitle, q.MediaAuthor, q.MediaThumb, started, roomID)
 				if !isDirectVideoURL(q.MediaID) {
 					_, _ = db.Exec("UPDATE users SET media_id=?, media_title=?, media_author=?, media_thumb=?, media_started_at=?, media_started_at_ms=?, media_is_paused=0 WHERE current_room_id=?",
 						q.MediaID, q.MediaTitle, q.MediaAuthor, q.MediaThumb, started, started*1000, roomID)
+					recordListenForRoom(roomID, q.MediaID, q.MediaTitle, q.MediaAuthor, q.MediaThumb)
 				}
 				updated, _ := fetchRoomByID(roomID)
 				hub.BroadcastToRoom(roomID, "room_media", updated)

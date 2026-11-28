@@ -161,6 +161,9 @@ func handleNowPlaying(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusInternalServerError, "Medya güncellenemedi.")
 		return
 	}
+	if !req.IsPaused {
+		recordListen(uname, vid, title, author, thumb)
+	}
 	u, _ := fetchUserByUsername(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	if followers := hub.GetListenFollowers(uname); len(followers) > 0 {

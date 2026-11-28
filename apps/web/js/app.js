@@ -302,6 +302,7 @@
 
     async function hydrateRouteFromPath(pathname) {
         const p = (pathname || '/').replace(/\/+$/, '') || '/';
+        if (p.startsWith('/parti/') && window.ZaynoraSocial && await window.ZaynoraSocial.handlePartyRoute(p)) return;
         if (p.startsWith('/davet/')) {
             const code = decodeURIComponent(p.slice(7));
             await window.ZaynoraCommunities.joinByInviteCode(code, true);
@@ -382,6 +383,7 @@
         ]);
         window.ZaynoraCommunityAdmin?.renderSidebarCommunities?.();
         await hydrateRouteFromPath(window.location.pathname);
+        if (state.me) window.ZaynoraSocial?.refreshChest?.();
 
         window.addEventListener('popstate', () => hydrateRouteFromPath(window.location.pathname));
 
@@ -738,6 +740,8 @@
             await Promise.all([refreshUsers(), refreshRooms(), refreshFriends(), window.ZaynoraRoomsDM.refreshConversations(), window.ZaynoraPlaylists.refreshPlaylists(), window.ZaynoraCommunities.refreshCommunities(), window.ZaynoraCommExtras?.refreshMyEmojis?.(), window.ZaynoraStickersV37?.refreshMyStickers?.(), window.ZaynoraListenSync?.refreshState?.()]);
             window.ZaynoraCommunityAdmin?.renderSidebarCommunities?.();
             if (state.view === 'landing') navigate('discover', { replaceUrl: true });
+            window.ZaynoraSocial?.consumePendingParty?.();
+            window.ZaynoraSocial?.refreshChest?.();
             M3UI.showToast({ title: `Hoş geldin, ${state.me.display_name}!`, icon: 'check_circle' });
         } catch (err) {
             errEl.textContent = err.message;

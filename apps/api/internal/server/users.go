@@ -118,6 +118,10 @@ func handleUsersRoute(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write(raw)
 		return
 	}
+	if strings.HasSuffix(trimmed, "/music-stats") {
+		handleUserMusicStats(w, r, strings.TrimSuffix(trimmed, "/music-stats"))
+		return
+	}
 	if strings.HasSuffix(trimmed, "/mutual-communities") {
 		target := strings.TrimSuffix(trimmed, "/mutual-communities")
 		handleUserMutualCommunities(w, r, target)

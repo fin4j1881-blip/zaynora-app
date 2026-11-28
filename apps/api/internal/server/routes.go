@@ -130,6 +130,8 @@ func newMux() *http.ServeMux {
 	mux.HandleFunc("/api/boosts/", handleBoostsSubroute)
 	mux.HandleFunc("/api/store/buy", handleStoreBuy)
 	mux.HandleFunc("/api/store/equip", handleStoreEquip)
+	mux.HandleFunc("/api/chest", handleChestStatus)
+	mux.HandleFunc("/api/chest/open", handleChestOpen)
 	mux.HandleFunc("/api/credits/daily", handleCreditsDaily)
 	mux.HandleFunc("/api/credits/logs", handleCreditsLogs)
 

@@ -48,12 +48,14 @@ type RoomMessage struct {
 }
 
 type RoomQueueItem struct {
-	ID            int    `json:"id"`
-	RoomID        int    `json:"room_id"`
-	AddedBy       string `json:"added_by"`
-	MediaID       string `json:"media_id"`
-	MediaTitle    string `json:"media_title"`
-	MediaAuthor   string `json:"media_author"`
-	MediaThumb    string `json:"media_thumb"`
-	MediaDuration string `json:"media_duration"`
+	ID            int      `json:"id"`
+	RoomID        int      `json:"room_id"`
+	AddedBy       string   `json:"added_by"`
+	MediaID       string   `json:"media_id"`
+	MediaTitle    string   `json:"media_title"`
+	MediaAuthor   string   `json:"media_author"`
+	MediaThumb    string   `json:"media_thumb"`
+	MediaDuration string   `json:"media_duration"`
+	Votes         int      `json:"votes"`
+	Voters        []string `json:"voters"`
 }

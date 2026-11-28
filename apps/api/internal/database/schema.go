@@ -15,6 +15,7 @@ func Migrate(db *sql.DB) {
 	migrateV33BotPlatform(db)
 	migrateV34AdminAndStatus(db)
 	migrateV36PremiumAndGuildTags(db)
+	migrateV44Social(db)
 }
 
 func initDatabase(db *sql.DB) {

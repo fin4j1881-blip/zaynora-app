@@ -341,7 +341,8 @@
             <div class="ls-pop-section">
                 <div class="ls-pop-title">SANA BAĞLI DİNLEYİCİLER (${listeners.length})</div>
                 <div class="ls-pop-list">${listenersHtml}</div>
-            </div>`;
+            </div>
+            ${window.ZaynoraSocial?.renderPartyLinkBlock?.() || ''}`;
         A.activateAvatarDecorations(pop, { hoverSelector: '.ls-pop-row' });
     }
 
