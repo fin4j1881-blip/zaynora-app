@@ -357,6 +357,7 @@
         try {
             const boot = await api('/api/bootstrap');
             state.me = boot.me || null;
+            state.mePrivate = { email: boot.me?.email || '', birth_date: boot.me?.birth_date || '' };
             state.users = boot.users || [];
             state.rooms = boot.rooms || [];
             state.statusModes = boot.status_modes || [];
@@ -733,6 +734,7 @@
             const res = await api(endpoint, { method: 'POST', body: JSON.stringify({ username, display_name: displayName, email, birth_date: birthDate, password }) });
             state.token = res.token;
             state.me = res.user;
+            state.mePrivate = { email: res.user?.email || '', birth_date: res.user?.birth_date || '' };
             localStorage.setItem('zaynora_token', state.token);
             M3UI.closeModal('authModal');
             connectSSE();

@@ -88,7 +88,7 @@ func handleChangeUsername(w http.ResponseWriter, r *http.Request) {
 	}
 
 	hub.RenameUser(oldName, newName)
-	updated, _ := fetchUserByUsername(newName)
+	updated, _ := fetchSelfUser(newName)
 	hub.Broadcast("users_changed", map[string]string{"username": newName})
 	hub.Broadcast("rooms_changed", nil)
 	writeJSON(w, http.StatusOK, map[string]any{"user": updated})

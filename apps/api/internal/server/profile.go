@@ -60,7 +60,7 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 	} else {
 		_, _ = db.Exec("UPDATE users SET dm_privacy=?, share_activity=?, auto_open_video=? WHERE username=?", priv, shareAct, autoVid, uname)
 	}
-	updated, _ := fetchUserByUsername(uname)
+	updated, _ := fetchSelfUser(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	writeJSON(w, http.StatusOK, map[string]any{"user": updated})
 }
@@ -199,7 +199,7 @@ func handleProfileUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	invalidateUsersCache()
-	updated, _ := fetchUserByUsername(uname)
+	updated, _ := fetchSelfUser(uname)
 	hub.Broadcast("users_changed", map[string]string{"username": uname})
 	writeJSON(w, http.StatusOK, map[string]any{"user": updated})
 }
@@ -291,6 +291,6 @@ func handleCustomStatus(w http.ResponseWriter, r *http.Request) {
 		_, _ = db.Exec("UPDATE users SET custom_status = ?, custom_status_expires_at = ? WHERE username = ?", clean, exp, me)
 	}
 	hub.Broadcast("users_changed", map[string]string{"username": me})
-	u, _ := fetchUserByUsername(me)
+	u, _ := fetchSelfUser(me)
 	writeJSON(w, http.StatusOK, map[string]any{"user": u})
 }
